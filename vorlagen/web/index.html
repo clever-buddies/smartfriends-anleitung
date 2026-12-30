@@ -81,12 +81,12 @@
   <header>
     <div>
       <h1>Zuhause</h1>
-      <div class="sub" id="greet">Rolläden und Licht</div>
+      <div class="sub" id="greet">Rollläden und Licht</div>
     </div>
     <div class="status"><span class="dot" id="dot"></span><span id="stat">verbinde …</span></div>
   </header>
 
-  <h2><span>Rolläden</span>
+  <h2><span>Rollläden</span>
     <span class="all">
       <button class="pill" data-all="up">Alle hoch</button>
       <button class="pill" data-all="down">Alle runter</button>
@@ -97,7 +97,7 @@
   <h2><span>Licht &amp; Steckdosen</span></h2>
   <div class="grid switches" id="switches"></div>
 
-  <div class="hint">„Alle“ braucht zwei Tipps und betrifft nur die Rolläden, nicht die Markise. Die Position kommt von der Box ein paar Sekunden verzögert.<span id="rest"></span></div>
+  <div class="hint">„Alle“ braucht zwei Tipps und betrifft nur die Rollläden, nicht die Markise. Die Position kommt von der Box ein paar Sekunden verzögert.<span id="rest"></span></div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -167,7 +167,7 @@ function render(){
         <button class="round" data-cmd="down" aria-label="runter">${ICON.down}</button>
       </div>
     </div>`;
-  }).join('') || '<div class="loading">Keine Rolläden gefunden</div>';
+  }).join('') || '<div class="loading">Keine Rollläden gefunden</div>';
 
   $('#switches').innerHTML = sw.map(d=>{
     const on = d.state==='On';

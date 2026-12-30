@@ -4,6 +4,7 @@ Der Anbieter der Smart-Friends-Cloud ist insolvent, der Fernzugriff der App ist 
 
 **Am Ende hast du**
 - eine eigene Bedienseite für Handy und PC, mit Passwort geschützt,
+- beides parallel: Die Smart-Friends-App funktioniert zu Hause weiter wie bisher, die Bedienseite auch von unterwegs. Dafür bekommt die Bridge einen eigenen Benutzer (Schritt 1.3),
 - auf Wunsch Sprachsteuerung: „Alexa, schließe Rollladen Küche“,
 - auf Wunsch einen Wetterwächter für die Markise, der dich per Telegram vor Wind, Gewitter und Regen warnt,
 - keinen Herstellerdienst mehr dazwischen.

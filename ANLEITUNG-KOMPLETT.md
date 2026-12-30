@@ -8,6 +8,7 @@ Der Anbieter der Smart-Friends-Cloud ist insolvent, der Fernzugriff der App ist 
 
 **Am Ende hast du**
 - eine eigene Bedienseite für Handy und PC, mit Passwort geschützt,
+- beides parallel: Die Smart-Friends-App funktioniert zu Hause weiter wie bisher, die Bedienseite auch von unterwegs. Dafür bekommt die Bridge einen eigenen Benutzer (Schritt 1.3),
 - auf Wunsch Sprachsteuerung: „Alexa, schließe Rollladen Küche“,
 - auf Wunsch einen Wetterwächter für die Markise, der dich per Telegram vor Wind, Gewitter und Regen warnt,
 - keinen Herstellerdienst mehr dazwischen.
@@ -923,12 +924,12 @@ PersistentKeepalive = 25
   <header>
     <div>
       <h1>Zuhause</h1>
-      <div class="sub" id="greet">Rolläden und Licht</div>
+      <div class="sub" id="greet">Rollläden und Licht</div>
     </div>
     <div class="status"><span class="dot" id="dot"></span><span id="stat">verbinde …</span></div>
   </header>
 
-  <h2><span>Rolläden</span>
+  <h2><span>Rollläden</span>
     <span class="all">
       <button class="pill" data-all="up">Alle hoch</button>
       <button class="pill" data-all="down">Alle runter</button>
@@ -939,7 +940,7 @@ PersistentKeepalive = 25
   <h2><span>Licht &amp; Steckdosen</span></h2>
   <div class="grid switches" id="switches"></div>
 
-  <div class="hint">„Alle“ braucht zwei Tipps und betrifft nur die Rolläden, nicht die Markise. Die Position kommt von der Box ein paar Sekunden verzögert.<span id="rest"></span></div>
+  <div class="hint">„Alle“ braucht zwei Tipps und betrifft nur die Rollläden, nicht die Markise. Die Position kommt von der Box ein paar Sekunden verzögert.<span id="rest"></span></div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -1009,7 +1010,7 @@ function render(){
         <button class="round" data-cmd="down" aria-label="runter">${ICON.down}</button>
       </div>
     </div>`;
-  }).join('') || '<div class="loading">Keine Rolläden gefunden</div>';
+  }).join('') || '<div class="loading">Keine Rollläden gefunden</div>';
 
   $('#switches').innerHTML = sw.map(d=>{
     const on = d.state==='On';

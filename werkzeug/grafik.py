@@ -1,5 +1,9 @@
-"""Zeichnet grafik/uebersicht.svg im Stil einer Montageanleitung. Aufruf im Hauptordner: python werkzeug/grafik.py"""
+"""Zeichnet grafik/uebersicht.svg im Stil einer Montageanleitung. Aufruf im Hauptordner: python werkzeug/grafik.py
+Die Bilder der Bedienseite (grafik/bedienseite-*.png) zeigen vorlagen/web/index.html mit Beispielgeraeten."""
+import base64
 import pathlib
+
+GRAFIK = pathlib.Path(__file__).resolve().parent.parent / "grafik"
 
 ROT = "#d43a1a"
 o = []
@@ -23,10 +27,10 @@ def ziffer(x, y, n):
     text(x, y + 9, n, 25, 'text-anchor="middle" style="fill:#fff" font-weight="700"')
 
 
-a('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" '
-  'aria-label="Handy und Echo erreichen über Server und Tunnel die Smart Friends Box, diese schaltet per Funk">')
+a('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1950" width="1600" height="1950" role="img" '
+  'aria-label="Handy und Echo erreichen über Server und Tunnel die Smart Friends Box, diese schaltet per Funk. Darunter die Bedienseite auf Handy und Tablet">')
 a('<style>text{font-family:Bahnschrift,"DIN Alternate",Arial,sans-serif;fill:#111;stroke:none}</style>')
-a('<rect width="1600" height="900" fill="#fff"/>')
+a('<rect width="1600" height="1950" fill="#fff"/>')
 a('<g fill="none" stroke="#111" stroke-width="3.5" stroke-linejoin="miter">')
 text(70, 84, "Smart Friends Box ohne Hersteller-Cloud", 46, 'font-weight="700"')
 text(70, 122, "So kommt der Befehl vom Handy zum Rollladen", 27)
@@ -116,7 +120,22 @@ text(1370, 357, "Handy", 24); text(1515, 620, "Alexa", 24)
 text(160, 358, "Rollladen", 22); text(425, 415, "Licht", 22)
 text(645, 372, "Markise", 22)
 text(330, 526, "Funk", 20, f'style="fill:{ROT}"')
-text(70, 868, "Die Ziffern entsprechen den Schritten der Anleitung. Gezeichnet ist Weg A, der Server im Internet.", 21)
+# Bedienseite auf Handy und Tablet
+def geraet(x, y, b, h, name, rand, radius):
+    bild = base64.b64encode((GRAFIK / f"bedienseite-{name}.png").read_bytes()).decode()
+    rahmen(x, y, b + 2 * rand, h + 2 * rand, f'rx="{radius}" fill="#fff" stroke-width="5"')
+    a(f'<clipPath id="{name}"><rect x="{x + rand}" y="{y + rand}" width="{b}" height="{h}" rx="{radius - rand}"/></clipPath>')
+    a(f'<image x="{x + rand}" y="{y + rand}" width="{b}" height="{h}" clip-path="url(#{name})" href="data:image/png;base64,{bild}"/>')
+
+
+ziffer(89, 895, "4")
+text(122, 906, "So sieht deine Bedienseite aus", 34, 'font-weight="700"')
+text(70, 962, "Handy", 24); text(530, 962, "Tablet und PC", 24)
+geraet(70, 980, 390, 776, "handy", 16, 38)
+geraet(530, 980, 980, 776, "tablet", 16, 32)
+text(530, 1828, "Dieselbe Seite im Browser, zu Hause und unterwegs. Gezeigt sind Beispielgeräte.", 24)
+text(530, 1866, "Die Smart-Friends-App läuft zu Hause parallel weiter.", 24, 'font-weight="700"')
+text(70, 1922, "Die Ziffern entsprechen den Schritten der Anleitung. Gezeichnet ist Weg A, der Server im Internet.", 21)
 a('</g></svg>')
-ziel = pathlib.Path(__file__).resolve().parent.parent / "grafik" / "uebersicht.svg"
+ziel = GRAFIK / "uebersicht.svg"
 ziel.write_text("\n".join(o) + "\n", encoding="utf-8", newline="\n")
