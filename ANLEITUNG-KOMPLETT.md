@@ -87,9 +87,9 @@ Die Bedienseite und das Alexa-Programm kennen Rollläden, Markisen und Ein/Aus-S
 1. Zeigt die App im Heimnetz deine Geräte an, und lassen sie sich schalten?
 2. Welche Marken und Geräte hängen an der Box?
 3. Läuft bei dir zu Hause ein Gerät rund um die Uhr, das Docker oder Home Assistant kann (Raspberry Pi, NAS, Mini-PC)?
-4. Hast du einen gemieteten Server (VPS) mit Root-Zugang und eine eigene Domain, oder würdest du beides mieten?
+4. Was davon hast du: einen gemieteten Server (VPS) mit Root-Zugang, eine eigene Domain, beides oder nichts davon? Falls etwas fehlt: Würdest du es mieten?
 5. Welchen Router hast du, mit welcher Version?
-6. Hast du eine öffentliche IPv4-Adresse, oder DS-Lite beziehungsweise nur IPv6? (FRITZ!Box: Internet, Online-Monitor)
+6. Welchen Internetanschluss hast du: öffentliche IPv4-Adresse, DS-Lite, nur IPv6 oder weißt du es nicht? (FRITZ!Box: Internet, Online-Monitor)
 7. Willst du nur zu Hause steuern, auch von unterwegs oder auch mit Alexa?
 8. Wie sicher bist du mit der Kommandozeile?
 
