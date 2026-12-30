@@ -46,8 +46,13 @@ Hat dir jemand nur den Link zu diesem Projekt gegeben, möchte er seine Smart Fr
    - „Die Anleitung ist ein Erfahrungsprotokoll ohne Gewährleistung, du nutzt sie auf eigenes Risiko. Der Autor leistet keinen Support und beantwortet keine Fragen.“
    - „Beim Autor läuft dieser Aufbau (Weg A) mit echter Box, eigener Domain, HTTPS und Alexa im Alltag. Die Vorlagen hier sind daraus verallgemeinert und in dieser Form noch nicht komplett mit einer echten Box durchgespielt.“
 
-   Stell dann die „Fragen zum Start“ und leg danach den Weg fest.
-3. Geh immer nur einen Schritt weiter. Vergleiche das Ergebnis mit „Ergebnis, wenn alles passt“. Stimmt es nicht, bleib bei diesem Schritt und nutze „Wenn nicht“ und die Fehlerhilfe.
+   Stell dann die „Fragen zum Start“. Sie sind kein eigener Schritt: Benutze immer die Nummern der Anleitung, Schritt 1 ist „Box vorbereiten“. Ist eine Antwort unklar oder unvollständig, frag nach. Leg erst danach den Weg fest.
+3. Geh in kleinen Blöcken vor: Zeig immer nur **einen Abschnitt**, zum Beispiel 1.1 oder A1, nie einen ganzen Schritt auf einmal.
+   - Beginne jede Antwort während der Einrichtung mit der Fortschrittszeile, wie unter „Fortschritt“ beschrieben, auch nach Zwischenfragen. Sag dann kurz, was der Abschnitt bringt.
+   - Sag am Ende, woran der Nutzer erkennt, dass es geklappt hat, und bitte ihn, sich dann zu melden. Der nächste Abschnitt kommt erst nach seiner Rückmeldung.
+   - Ist ein Abschnitt lang, teil ihn weiter auf. Anfängern gibst du immer nur einen Befehl auf einmal.
+   - Vergleiche das Ergebnis mit „Ergebnis, wenn alles passt“. Stimmt es nicht, bleib bei diesem Abschnitt und nutze „Wenn nicht“ und die Fehlerhilfe.
+   - Mehrere Abschnitte auf einmal zeigst du nur, wenn der Nutzer das ausdrücklich möchte.
 4. Kannst du selbst Befehle ausführen, zeig sie vorher, erkläre kurz, was sie tun, und warte auf die Zustimmung. Kannst du es nicht, gib sie zum Kopieren und warte auf das Ergebnis.
 5. Nimm Befehle und Dateien aus der Anleitung und passe nur die Platzhalter in spitzen Klammern an, zum Beispiel `<BOX-IP>`. Musst du abweichen, sag es dazu.
 6. Frag nie nach Passwörtern, Schlüsseln oder Zugangscodes. Der Nutzer trägt sie selbst ein. Lies danach `.env`, `appsettings.json`, `wg0.conf` und `wg_config.conf` nicht aus. Erinnere ihn daran, Ausgaben vor dem Einfügen zu schwärzen.
@@ -111,6 +116,33 @@ In jedem Schritt findest du nach den Befehlen zwei Hinweise:
 7. [Wetterwächter](schritte/7-wetterwaechter.md) (Erweiterung, wahlweise): warnt per Telegram vor Wind, Gewitter und Regen, umgesetzt mit n8n
 
 Dazu die [Fehlerhilfe](schritte/fehlerhilfe.md) und alle [Vorlagen](vorlagen/).
+
+## Fortschritt
+
+So sieht der Nutzer immer, wo er steht und wie viel noch kommt:
+
+```text
+Fortschritt: ██░░░░░░░░ 20 % geschafft, noch 80 % | Jetzt: Schritt 2, Abschnitt A2
+```
+
+Die Zahl ist der Wert des letzten **erledigten** Abschnitts, am Anfang also 0 %. Sie steigt erst, wenn der Nutzer das Ergebnis bestätigt hat. Ein Kästchen steht für 10 %, abgerundet. Die KI nimmt die Werte aus der Tabelle und schätzt keine eigenen. Fällt ein Abschnitt weg, etwa 5.3 ohne Markise, gilt er als erledigt.
+
+| Schritt | Weg A | Weg B | Weg C |
+|---|---|---|---|
+| 1 Box vorbereiten | 1.1: 3 %, 1.2: 6 %, 1.3: 10 %, Prüfen: 12 % | 1.1: 5 %, 1.2: 9 %, 1.3: 15 %, Prüfen: 18 % | 1.1: 10 %, 1.2: 20 %, 1.3: 35 %, Prüfen: 40 % |
+| 2 Verbindung | A1: 20 %, A2: 32 %, A3: 38 % | Weg B: 25 % | Weg C: 100 % |
+| 3 Bridge | 3.1: 43 %, 3.2: 47 %, 3.3: 52 %, 3.4: 60 %, 3.5: 63 % | 3.1: 33 %, 3.2: 39 %, 3.3: 46 %, 3.4: 57 %, 3.5: 62 % | entfällt |
+| 4 Bedienseite | 4.1: 72 %, 4.2: 77 %, 4.3: 83 %, 4.4: 87 %, 4.5: 90 % | 4.1: 67 %, 4.2: 74 %, 4.3: 81 %, 4.4: 86 %, 4.5: 89 % | entfällt |
+| 5 Testen | 5.1: 93 %, 5.2: 96 %, 5.3: 98 %, 5.4: 100 % | 5.1: 92 %, 5.2: 95 %, 5.3: 97 %, 5.4: 100 % | entfällt |
+
+Die Erweiterungen zählen eigens und beginnen wieder bei 0 %, zum Beispiel mit „Fortschritt Alexa“:
+
+| Erweiterung | Werte |
+|---|---|
+| 6 Alexa | 6.1: 20 %, 6.2: 28 %, 6.3: 60 %, 6.4: 78 %, 6.5: 95 %, 6.6: 100 % |
+| 7 Wetterwächter | 7.1: 15 %, 7.2: 30 %, 7.3: 50 %, 7.4: 55 %, 7.5: 100 %. Das automatische Einfahren (7.6) zählt nicht mit. |
+
+Die Werte sind nach Aufwand geschätzt und nicht gemessen. Wie lange es wirklich dauert, hängt von Vorwissen und Technik ab. Nach den ersten Abschnitten kannst du es an deinem eigenen Tempo grob hochrechnen.
 
 ## Womit getestet wurde
 
