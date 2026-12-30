@@ -45,8 +45,8 @@ Hat dir jemand nur den Link zu diesem Projekt gegeben, möchte er seine Smart Fr
 
 1. Öffne die Gesamtdatei. Sie enthält alle Schritte und Vorlagen und endet mit der Zeile „ENDE DER ANLEITUNG“. Fehlt diese Zeile, öffne zusätzlich die einzelnen Dateien unter „Die Schritte“ und „Vorlagen“. Kannst du sie nicht öffnen, sag das offen und empfiehl eine KI, die Links öffnen kann. Rate den Inhalt nicht.
 2. Sag in zwei Sätzen, was am Ende herauskommt, und nenne kurz die Punkte aus „Bitte zuerst lesen“. Diese beiden Sätze übernimmst du dabei wörtlich:
-   - „Der Autor der Anleitung leistet keinen Support und beantwortet keine Fragen.“
-   - „Das veröffentlichte Paket ist bisher nur mit einer nachgebauten Bridge und Beispielgeräten geprüft, noch nicht mit einer echten Box und auch nicht mit Domain und HTTPS-Zertifikat.“
+   - „Die Anleitung ist ein Erfahrungsprotokoll ohne Gewährleistung, du nutzt sie auf eigenes Risiko. Der Autor leistet keinen Support und beantwortet keine Fragen.“
+   - „Beim Autor läuft dieser Aufbau (Weg A) mit echter Box, eigener Domain, HTTPS und Alexa im Alltag. Die Vorlagen hier sind daraus verallgemeinert und in dieser Form noch nicht komplett mit einer echten Box durchgespielt.“
 
    Stell dann die „Fragen zum Start“ und leg danach den Weg fest.
 3. Geh immer nur einen Schritt weiter. Vergleiche das Ergebnis mit „Ergebnis, wenn alles passt“. Stimmt es nicht, bleib bei diesem Schritt und nutze „Wenn nicht“ und die Fehlerhilfe.
@@ -118,7 +118,7 @@ Dazu die Fehlerhilfe und alle Vorlagen.
 
 Stand Dezember 2026: Smart Friends Box mit Server-Version 4.4.1 und API 3.4, App 3.7.4, FRITZ!Box 7590 mit FRITZ!OS 8.55 an einem DS-Lite-Anschluss, VPS mit Ubuntu 26.04 und Docker, Bridge-Stand a80a99f. Mit anderen Versionen können Menüs und Werte abweichen.
 
-Der Ablauf von Weg A läuft so im Alltag. Die Vorlagen hier sind daraus verallgemeinert: Platzhalter statt fester Werte und ein eigener Webserver im selben Paket. Dieses Paket ist bisher nur mit einer nachgebauten Bridge und Beispielgeräten geprüft, noch nicht mit einer echten Box und auch nicht mit Domain und HTTPS-Zertifikat.
+**Weg A läuft bei mir im Alltag:** mit echter Box, eigener Domain, HTTPS und Alexa. Die Vorlagen hier sind daraus verallgemeinert: Platzhalter statt fester Werte und ein eigener Webserver im selben Paket. In dieser Form habe ich sie mit einer nachgebauten Bridge und Beispielgeräten geprüft, aber noch nicht komplett mit einer echten Box durchgespielt. Auch das HTTPS-Zertifikat über den mitgelieferten Webserver ist noch nicht getestet.
 
 ## Lizenz
 
