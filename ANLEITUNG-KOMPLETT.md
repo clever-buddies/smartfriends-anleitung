@@ -9,6 +9,7 @@ Der Anbieter der Smart-Friends-Cloud ist insolvent, der Fernzugriff der App ist 
 **Am Ende hast du**
 - eine eigene Bedienseite für Handy und PC, mit Passwort geschützt,
 - auf Wunsch Sprachsteuerung: „Alexa, schließe Rollladen Küche“,
+- auf Wunsch einen Wetterwächter für die Markise, der dich per Telegram vor Wind, Gewitter und Regen warnt,
 - keinen Herstellerdienst mehr dazwischen.
 
 ## Bitte zuerst lesen
@@ -441,7 +442,7 @@ Schalte am Handy das WLAN aus und öffne die Seite. Bei Weg B vorher das VPN ein
 
 So läuft es: Echo, dann Amazon, dann ein kleines Programm bei AWS, dann dein Server, dann die Bridge.
 
-**Wichtig:** Echo, Alexa-App und Entwicklerkonto müssen dasselbe Amazon-Konto nutzen. Für AWS brauchst du ein eigenes Konto mit Zahlungsart. Der Aufruf solcher Programme ist bis 1 Million im Monat kostenlos (Stand Dezember 2026). Richte trotzdem eine Budgetwarnung ein, sie stoppt aber nichts, sie warnt nur.
+**Wichtig:** Echo, Alexa-App und Entwicklerkonto müssen dasselbe Amazon-Konto nutzen. Für AWS brauchst du ein eigenes Konto mit Zahlungsart. Der Aufruf solcher Programme ist bis 1 Million im Monat kostenlos (Stand Dezember 2026). Richte trotzdem eine Budgetwarnung ein, sie stoppt aber nichts, sie warnt nur. Schalte für die Anmeldung bei AWS außerdem die Zwei-Faktor-Anmeldung ein: Wer in dein Konto kommt, kann dort Kosten verursachen.
 
 ## 6.1 Eigenen Zugang auf dem Server anlegen
 Alexa bekommt einen eigenen Schlüssel, nicht das Passwort der Bedienseite.
@@ -582,6 +583,8 @@ Sie richten sich nach der Windklasse deiner Markise. Du findest sie auf dem Type
 
 Lass dich deutlich vor diesem Wert warnen. Kennst du die Klasse nicht, rechne mit Klasse 1.
 
+**Fährt deine Markise nach Zeitplan aus?** Ein Zeitplan in der Box kennt das Wetter nicht: Er fährt sie auch aus, wenn gerade eine Warnung läuft. Schalte ihn bei unsicherem Wetter in der App aus. Oder lass den Ablauf kurz nach der eingestellten Uhrzeit noch einmal prüfen und dich erneut warnen, wenn die Gefahr noch besteht.
+
 ## 7.5 Der Ablauf
 1. Alle 5 Minuten Warnungen, Vorhersage und Messwerte für deinen Ort abrufen.
 2. Mit deinen Grenzwerten vergleichen.
@@ -619,6 +622,9 @@ Lass dich zuerst einige Wochen nur warnen. Willst du danach automatisch einfahre
 | Alexa findet keine Geräte | `ERLAUBTER_NUTZER` fehlt, falsche Region oder falscher Schlüssel | CloudWatch-Protokoll lesen, Schritt 6.3 und 6.5 prüfen |
 | Alexa: „Gerät reagiert nicht“ | ID fehlt in der `.env`, oder die Bridge ist nicht erreichbar | IDs in `.env` und `GERAETE` vergleichen, Bedienseite testen |
 | Alexa bewegt den Rollladen nur ein Stück | Zahl im Gerätenamen | Namen ohne Zahlen vergeben |
+| Vom Wetterwächter kommt keine Nachricht | Ablauf nicht eingeschaltet, dem Bot nie geschrieben oder falsche Chat-ID | In n8n unter „Executions“ nachsehen, dem Bot `/start` schicken, Schritt 7.3 prüfen |
+| Einzelne Telegram-Nachrichten fehlen | Verbindung zu Telegram kurz unterbrochen | Im Telegram-Knoten von n8n mehrere Versuche einstellen („Retry On Fail“) |
+| Markise ist trotz Warnung ausgefahren | Zeitplan in der Box | Hinweis zum Zeitplan in Schritt 7.4 |
 
 ## Nützliche Befehle
 ```bash
@@ -636,7 +642,7 @@ sudo wg show wg0 latest-handshakes
 cd /opt/smartfriends && docker compose down
 sudo systemctl disable --now wg-reresolve-dns@wg0.timer wg-quick@wg0
 ```
-Danach in der FRITZ!Box die WireGuard-Verbindung löschen und in der App den Benutzer der Bridge entfernen. Bei Alexa den Skill deaktivieren und das Programm bei AWS löschen. Die Box und die App sind davon nicht betroffen.
+Danach in der FRITZ!Box die WireGuard-Verbindung löschen und in der App den Benutzer der Bridge entfernen. Bei Alexa den Skill deaktivieren und das Programm bei AWS löschen. Beim Wetterwächter den Ablauf in n8n ausschalten und löschen, dort auch die Telegram-Zugangsdaten und den Schlüssel für die KI entfernen und den Bot bei `@BotFather` mit `/deletebot` löschen. Die Box und die App sind davon nicht betroffen.
 
 # Vorlagen
 

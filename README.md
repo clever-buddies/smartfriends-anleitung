@@ -5,6 +5,7 @@ Der Anbieter der Smart-Friends-Cloud ist insolvent, der Fernzugriff der App ist 
 **Am Ende hast du**
 - eine eigene Bedienseite für Handy und PC, mit Passwort geschützt,
 - auf Wunsch Sprachsteuerung: „Alexa, schließe Rollladen Küche“,
+- auf Wunsch einen Wetterwächter für die Markise, der dich per Telegram vor Wind, Gewitter und Regen warnt,
 - keinen Herstellerdienst mehr dazwischen.
 
 ![Handy und Echo erreichen den Server im Internet. Von dort führt ein Tunnel ins Heimnetz zur Smart Friends Box, die Rollladen und Licht per Funk schaltet.](grafik/uebersicht.png)

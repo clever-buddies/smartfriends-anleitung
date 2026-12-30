@@ -52,6 +52,8 @@ Sie richten sich nach der Windklasse deiner Markise. Du findest sie auf dem Type
 
 Lass dich deutlich vor diesem Wert warnen. Kennst du die Klasse nicht, rechne mit Klasse 1.
 
+**Fährt deine Markise nach Zeitplan aus?** Ein Zeitplan in der Box kennt das Wetter nicht: Er fährt sie auch aus, wenn gerade eine Warnung läuft. Schalte ihn bei unsicherem Wetter in der App aus. Oder lass den Ablauf kurz nach der eingestellten Uhrzeit noch einmal prüfen und dich erneut warnen, wenn die Gefahr noch besteht.
+
 ## 7.5 Der Ablauf
 1. Alle 5 Minuten Warnungen, Vorhersage und Messwerte für deinen Ort abrufen.
 2. Mit deinen Grenzwerten vergleichen.

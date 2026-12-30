@@ -15,6 +15,9 @@
 | Alexa findet keine Geräte | `ERLAUBTER_NUTZER` fehlt, falsche Region oder falscher Schlüssel | CloudWatch-Protokoll lesen, Schritt 6.3 und 6.5 prüfen |
 | Alexa: „Gerät reagiert nicht“ | ID fehlt in der `.env`, oder die Bridge ist nicht erreichbar | IDs in `.env` und `GERAETE` vergleichen, Bedienseite testen |
 | Alexa bewegt den Rollladen nur ein Stück | Zahl im Gerätenamen | Namen ohne Zahlen vergeben |
+| Vom Wetterwächter kommt keine Nachricht | Ablauf nicht eingeschaltet, dem Bot nie geschrieben oder falsche Chat-ID | In n8n unter „Executions“ nachsehen, dem Bot `/start` schicken, Schritt 7.3 prüfen |
+| Einzelne Telegram-Nachrichten fehlen | Verbindung zu Telegram kurz unterbrochen | Im Telegram-Knoten von n8n mehrere Versuche einstellen („Retry On Fail“) |
+| Markise ist trotz Warnung ausgefahren | Zeitplan in der Box | Hinweis zum Zeitplan in Schritt 7.4 |
 
 ## Nützliche Befehle
 ```bash
@@ -32,4 +35,4 @@ sudo wg show wg0 latest-handshakes
 cd /opt/smartfriends && docker compose down
 sudo systemctl disable --now wg-reresolve-dns@wg0.timer wg-quick@wg0
 ```
-Danach in der FRITZ!Box die WireGuard-Verbindung löschen und in der App den Benutzer der Bridge entfernen. Bei Alexa den Skill deaktivieren und das Programm bei AWS löschen. Die Box und die App sind davon nicht betroffen.
+Danach in der FRITZ!Box die WireGuard-Verbindung löschen und in der App den Benutzer der Bridge entfernen. Bei Alexa den Skill deaktivieren und das Programm bei AWS löschen. Beim Wetterwächter den Ablauf in n8n ausschalten und löschen, dort auch die Telegram-Zugangsdaten und den Schlüssel für die KI entfernen und den Bot bei `@BotFather` mit `/deletebot` löschen. Die Box und die App sind davon nicht betroffen.

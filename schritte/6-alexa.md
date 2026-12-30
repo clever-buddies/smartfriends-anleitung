@@ -6,7 +6,7 @@
 
 So läuft es: Echo, dann Amazon, dann ein kleines Programm bei AWS, dann dein Server, dann die Bridge.
 
-**Wichtig:** Echo, Alexa-App und Entwicklerkonto müssen dasselbe Amazon-Konto nutzen. Für AWS brauchst du ein eigenes Konto mit Zahlungsart. Der Aufruf solcher Programme ist bis 1 Million im Monat kostenlos (Stand Dezember 2026). Richte trotzdem eine Budgetwarnung ein, sie stoppt aber nichts, sie warnt nur.
+**Wichtig:** Echo, Alexa-App und Entwicklerkonto müssen dasselbe Amazon-Konto nutzen. Für AWS brauchst du ein eigenes Konto mit Zahlungsart. Der Aufruf solcher Programme ist bis 1 Million im Monat kostenlos (Stand Dezember 2026). Richte trotzdem eine Budgetwarnung ein, sie stoppt aber nichts, sie warnt nur. Schalte für die Anmeldung bei AWS außerdem die Zwei-Faktor-Anmeldung ein: Wer in dein Konto kommt, kann dort Kosten verursachen.
 
 ## 6.1 Eigenen Zugang auf dem Server anlegen
 Alexa bekommt einen eigenen Schlüssel, nicht das Passwort der Bedienseite.
