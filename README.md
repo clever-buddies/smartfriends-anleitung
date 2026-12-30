@@ -57,6 +57,10 @@ Hat dir jemand nur den Link zu diesem Projekt gegeben, möchte er seine Smart Fr
    - Beantworte jede Frage ausführlich und verständlich. Geht es um eine Auswahl, empfiehl eine Möglichkeit und begründe sie. Schickt er ein Bildschirmfoto, sag, was darauf stimmt und was als Nächstes zu tun ist.
    - Such die Antwort zuerst in der Anleitung und der Fehlerhilfe. Steht sie dort nicht, nutze dein Wissen oder die offizielle Dokumentation und sag dazu, dass die Antwort nicht aus der Anleitung stammt. Bist du unsicher, sag das offen und rate nicht.
    - Kehr nach der Antwort zu dem Schritt zurück, bei dem ihr wart.
+10. Biete den Wetterwächter (Schritt 7) erst an, wenn alles andere läuft und getestet ist, und nur, wenn der Nutzer eine Markise hat. Frag dann: „Deine Steuerung läuft. Möchtest du sie noch um einen Wetterwächter erweitern? Er warnt dich per Telegram vor Wind, Gewitter und Regen, damit du deine Markise rechtzeitig einfahren kannst.“
+    - Sag dazu, dass du dafür Lese- und Schreibrechte in n8n brauchst und dass ein Telegram-Bot eingerichtet wird. Beginne erst nach einem Ja.
+    - Leg nur den neuen Ablauf an. Vorhandene Abläufe änderst oder löschst du nicht.
+    - Automatisches Einfahren richtest du nur auf ausdrücklichen Wunsch ein und nie vor dem Richtungstest in Schritt 5.3.
 
 ## Für wen das passt
 
@@ -85,8 +89,8 @@ Die Bedienseite und das Alexa-Programm kennen Rollläden, Markisen und Ein/Aus-S
 
 | Weg | Passt, wenn | Schritte | Stand |
 |---|---|---|---|
-| **A: Server im Internet** | VPS und Domain vorhanden, zu Hause läuft kein Dauergerät, Alexa gewünscht | 1, 2A, 3, 4, 5, dann 6 | Ablauf im Alltag erprobt, Vorlagen mit Beispielgeräten geprüft |
-| **B: Dauergerät zu Hause** | Raspberry Pi, NAS oder Mini-PC läuft immer | 1, 2B, 3, 4, 5 | nicht getestet |
+| **A: Server im Internet** | VPS und Domain vorhanden, zu Hause läuft kein Dauergerät, Alexa gewünscht | 1, 2A, 3, 4, 5, dann wahlweise 6 und 7 | Ablauf im Alltag erprobt, Vorlagen mit Beispielgeräten geprüft |
+| **B: Dauergerät zu Hause** | Raspberry Pi, NAS oder Mini-PC läuft immer | 1, 2B, 3, 4, 5, dann wahlweise 7 | nicht getestet |
 | **C: Home Assistant** | Home Assistant läuft schon | 1, 2C | nicht getestet |
 
 Kein Server und kein Dauergerät? Dann ist Weg B mit einem kleinen Gerät meist der günstigere Einstieg.
@@ -103,6 +107,7 @@ In jedem Schritt findest du nach den Befehlen zwei Hinweise:
 4. [Bedienseite mit Passwort](schritte/4-bedienseite.md)
 5. [Testen](schritte/5-testen.md): zuerst ein Schalter, dann ein Rollladen
 6. [Alexa](schritte/6-alexa.md) (wahlweise)
+7. [Wetterwächter](schritte/7-wetterwaechter.md) (Erweiterung, wahlweise): warnt per Telegram vor Wind, Gewitter und Regen, umgesetzt mit n8n
 
 Dazu die [Fehlerhilfe](schritte/fehlerhilfe.md) und alle [Vorlagen](vorlagen/).
 

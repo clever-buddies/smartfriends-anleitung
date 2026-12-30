@@ -5,7 +5,7 @@ import re
 import sys
 
 WURZEL = pathlib.Path(__file__).resolve().parent.parent
-SCHRITTE = ["1-box-vorbereiten", "2-verbindung", "3-bridge", "4-bedienseite", "5-testen", "6-alexa", "fehlerhilfe"]
+SCHRITTE = ["1-box-vorbereiten", "2-verbindung", "3-bridge", "4-bedienseite", "5-testen", "6-alexa", "7-wetterwaechter", "fehlerhilfe"]
 VORLAGEN = [("compose.yml", "yaml"), ("beispiel.env", "text"), ("Caddyfile", "text"), ("caddy-extra/alexa.caddy", "text"),
             ("appsettings.json", "json"), ("wg0.conf", "text"), ("web/index.html", "html"),
             ("alexa/lambda_function.py", "python")]
