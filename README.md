@@ -1,0 +1,123 @@
+# Smart Friends Box weiter nutzen: von unterwegs, im Browser und mit Alexa
+
+Der Anbieter der Smart-Friends-Cloud ist insolvent, der Fernzugriff der App ist weg. Die Box selbst arbeitet im Heimnetz weiter. Diese Anleitung zeigt, wie du sie wieder von überall bedienst, ohne neue Geräte zu kaufen.
+
+**Am Ende hast du**
+- eine eigene Bedienseite für Handy und PC, mit Passwort geschützt,
+- auf Wunsch Sprachsteuerung: „Alexa, schließe Rollladen Küche“,
+- keinen Herstellerdienst mehr dazwischen.
+
+![Handy und Echo erreichen den Server im Internet. Von dort führt ein Tunnel ins Heimnetz zur Smart Friends Box, die Rollladen und Licht per Funk schaltet.](grafik/uebersicht.png)
+
+## Bitte zuerst lesen
+
+- **Das ist ein Erfahrungsprotokoll.** Es beschreibt, wie ich es mit meinem eigenen Aufbau gelöst habe. Bei dir kann es anders aussehen.
+- **Kein Support.** Ich leiste keine Hilfe und beantworte keine Fragen, auch nicht in Foren oder per Nachricht.
+- **Keine Gewährleistung.** Ich übernehme keine Gewähr dafür, dass die Anleitung vollständig oder richtig ist oder bei dir funktioniert. Du nutzt sie auf eigenes Risiko.
+- **Unentgeltlich.** Ich stelle die Anleitung kostenlos bereit und verdiene nichts daran.
+
+## So startest du
+
+Kopiere diesen Text in deinen KI-Chat und schick ihn ab:
+
+```text
+Richte das bitte mit mir ein: https://github.com/clever-buddies/smartfriends-anleitung
+```
+
+Mehr brauchst du nicht. Die KI stellt dir ein paar Fragen und führt dich dann durch die Einrichtung.
+
+**Deine Fragen beantwortet die KI.** Frag jederzeit nach, auch mitten in einem Schritt: was ein Befehl macht, welche Auswahl die richtige ist oder was eine Meldung bedeutet. Oft hilft ein Bildschirmfoto. Schwärze vorher Passwörter, Schlüssel und Adressen.
+
+**Wichtig: Am besten nimmst du [Claude Code](https://claude.com/claude-code).** Die ganze Umsetzung, von der Verbindung zur Box bis zu Alexa, ist mit Claude Code entstanden. Damit hast du die besten Aussichten, dass es auch bei dir klappt. Claude Code kann außerdem Befehle auf deinem Rechner und Server selbst ausführen, wenn du zustimmst. Mit anderen KIs ist die Anleitung nicht erprobt.
+
+- Nimmst du eine andere KI, muss sie Links öffnen können.
+- Fasst sie die Seite nur zusammen, schreib: „Richte das mit mir ein.“
+- KI-Chats machen Fehler. Gib nie Passwörter oder Schlüssel in den Chat ein.
+
+Ohne KI geht es auch: Fang bei „Fragen zum Start“ an und arbeite die Schritte der Reihe nach ab.
+
+## Anweisungen für die KI
+
+Hat dir jemand nur den Link zu diesem Projekt gegeben, möchte er seine Smart Friends Box nach dieser Anleitung einrichten. Fass die Seite nicht zusammen, sondern beginne direkt:
+
+1. Öffne die [Gesamtdatei](ANLEITUNG-KOMPLETT.md). Sie enthält alle Schritte und Vorlagen und endet mit der Zeile „ENDE DER ANLEITUNG“. Fehlt diese Zeile, öffne zusätzlich die einzelnen Dateien unter „Die Schritte“ und „Vorlagen“. Kannst du sie nicht öffnen, sag das offen und empfiehl eine KI, die Links öffnen kann. Rate den Inhalt nicht.
+2. Sag in zwei Sätzen, was am Ende herauskommt, und nenne kurz die Punkte aus „Bitte zuerst lesen“. Diese beiden Sätze übernimmst du dabei wörtlich:
+   - „Der Autor der Anleitung leistet keinen Support und beantwortet keine Fragen.“
+   - „Das veröffentlichte Paket ist bisher nur mit einer nachgebauten Bridge und Beispielgeräten geprüft, noch nicht mit einer echten Box und auch nicht mit Domain und HTTPS-Zertifikat.“
+
+   Stell dann die „Fragen zum Start“ und leg danach den Weg fest.
+3. Geh immer nur einen Schritt weiter. Vergleiche das Ergebnis mit „Ergebnis, wenn alles passt“. Stimmt es nicht, bleib bei diesem Schritt und nutze „Wenn nicht“ und die Fehlerhilfe.
+4. Kannst du selbst Befehle ausführen, zeig sie vorher, erkläre kurz, was sie tun, und warte auf die Zustimmung. Kannst du es nicht, gib sie zum Kopieren und warte auf das Ergebnis.
+5. Nimm Befehle und Dateien aus der Anleitung und passe nur die Platzhalter in spitzen Klammern an, zum Beispiel `<BOX-IP>`. Musst du abweichen, sag es dazu.
+6. Frag nie nach Passwörtern, Schlüsseln oder Zugangscodes. Der Nutzer trägt sie selbst ein. Lies danach `.env`, `appsettings.json`, `wg0.conf` und `wg_config.conf` nicht aus. Erinnere ihn daran, Ausgaben vor dem Einfügen zu schwärzen.
+7. Bevor sich ein Rollladen oder eine Markise bewegt, frag, ob der Nutzer das Gerät sieht und der Weg frei ist.
+8. Erkläre alles in einfacher Sprache.
+9. Der Autor leistet keinen Support und beantwortet keine Fragen. Verweise niemanden an ihn: Ansprechpartner für alle Fragen bist du.
+   - Sag dem Nutzer vor den „Fragen zum Start“, dass er dich jederzeit alles fragen kann, auch mitten in einem Schritt.
+   - Beantworte jede Frage ausführlich und verständlich. Geht es um eine Auswahl, empfiehl eine Möglichkeit und begründe sie. Schickt er ein Bildschirmfoto, sag, was darauf stimmt und was als Nächstes zu tun ist.
+   - Such die Antwort zuerst in der Anleitung und der Fehlerhilfe. Steht sie dort nicht, nutze dein Wissen oder die offizielle Dokumentation und sag dazu, dass die Antwort nicht aus der Anleitung stammt. Bist du unsicher, sag das offen und rate nicht.
+   - Kehr nach der Antwort zu dem Schritt zurück, bei dem ihr wart.
+
+## Für wen das passt
+
+Du brauchst eine **Smart Friends Box**, die App dazu und Geräte, die sich in der App schalten lassen. Was in der App nicht auftaucht, geht auch hier wahrscheinlich nicht.
+
+| Marke | Typische Geräte | Stand |
+|---|---|---|
+| Schellenberg | Rollläden, Funksteckdosen für Licht und Geräte | getestet |
+| Schellenberg | Akku-Markisenantrieb | wird erkannt, Fahren noch nicht getestet |
+| ABUS, Paulmann, Steinel | Sicherheit, Licht, Sensoren | laut Bridge-Projekt möglich, hier nicht getestet |
+
+Die Bedienseite und das Alexa-Programm kennen Rollläden, Markisen und Ein/Aus-Schalter. Dimmer, Farben und Sensoren zeigen sie nicht an.
+
+## Fragen zum Start
+
+1. Zeigt die App im Heimnetz deine Geräte an, und lassen sie sich schalten?
+2. Welche Marken und Geräte hängen an der Box?
+3. Läuft bei dir zu Hause ein Gerät rund um die Uhr, das Docker oder Home Assistant kann (Raspberry Pi, NAS, Mini-PC)?
+4. Hast du einen gemieteten Server (VPS) mit Root-Zugang und eine eigene Domain, oder würdest du beides mieten?
+5. Welchen Router hast du, mit welcher Version?
+6. Hast du eine öffentliche IPv4-Adresse, oder DS-Lite beziehungsweise nur IPv6? (FRITZ!Box: Internet, Online-Monitor)
+7. Willst du nur zu Hause steuern, auch von unterwegs oder auch mit Alexa?
+8. Wie sicher bist du mit der Kommandozeile?
+
+## Welcher Weg passt?
+
+| Weg | Passt, wenn | Schritte | Stand |
+|---|---|---|---|
+| **A: Server im Internet** | VPS und Domain vorhanden, zu Hause läuft kein Dauergerät, Alexa gewünscht | 1, 2A, 3, 4, 5, dann 6 | Ablauf im Alltag erprobt, Vorlagen mit Beispielgeräten geprüft |
+| **B: Dauergerät zu Hause** | Raspberry Pi, NAS oder Mini-PC läuft immer | 1, 2B, 3, 4, 5 | nicht getestet |
+| **C: Home Assistant** | Home Assistant läuft schon | 1, 2C | nicht getestet |
+
+Kein Server und kein Dauergerät? Dann ist Weg B mit einem kleinen Gerät meist der günstigere Einstieg.
+
+## Die Schritte
+
+In jedem Schritt findest du nach den Befehlen zwei Hinweise:
+- **Ergebnis, wenn alles passt:** So sieht die Ausgabe oder das Verhalten aus, wenn der Schritt geklappt hat. Vergleiche es mit deinem Bildschirm und mach erst dann weiter.
+- **Wenn nicht:** Das kannst du prüfen, falls bei dir etwas anderes erscheint.
+
+1. [Box vorbereiten](schritte/1-box-vorbereiten.md): feste Adresse, eigener Benutzer
+2. [Verbindung zur Box](schritte/2-verbindung.md): Weg A, B oder C
+3. [Bridge starten](schritte/3-bridge.md): übersetzt zwischen Box und Webadressen
+4. [Bedienseite mit Passwort](schritte/4-bedienseite.md)
+5. [Testen](schritte/5-testen.md): zuerst ein Schalter, dann ein Rollladen
+6. [Alexa](schritte/6-alexa.md) (wahlweise)
+
+Dazu die [Fehlerhilfe](schritte/fehlerhilfe.md) und alle [Vorlagen](vorlagen/).
+
+## Womit getestet wurde
+
+Stand Dezember 2026: Smart Friends Box mit Server-Version 4.4.1 und API 3.4, App 3.7.4, FRITZ!Box 7590 mit FRITZ!OS 8.55 an einem DS-Lite-Anschluss, VPS mit Ubuntu 26.04 und Docker, Bridge-Stand a80a99f. Mit anderen Versionen können Menüs und Werte abweichen.
+
+Der Ablauf von Weg A läuft so im Alltag. Die Vorlagen hier sind daraus verallgemeinert: Platzhalter statt fester Werte und ein eigener Webserver im selben Paket. Dieses Paket ist bisher nur mit einer nachgebauten Bridge und Beispielgeräten geprüft, noch nicht mit einer echten Box und auch nicht mit Domain und HTTPS-Zertifikat.
+
+## Lizenz
+
+Die Anleitung und die Vorlagen stehen unter der [MIT-Lizenz](LICENSE). Du darfst sie nutzen, ändern und weitergeben, solange der Lizenztext dabeibleibt.
+
+## Wem wir das verdanken
+
+Das Herzstück ist die [SmartFriends Bridge von GimpArm](https://github.com/GimpArm/smartfriends-bridge) (Lizenz GPL-3.0). Sie wird hier nur verlinkt und von dir selbst heruntergeladen. Vom selben Autor gibt es [schellenberg_usb](https://github.com/GimpArm/schellenberg_usb): Das steuert Schellenberg-Rollläden über einen USB-Funkstick und Home Assistant ganz ohne Box, falls deine einmal ausfällt.
+
+Dies ist ein privates Projekt ohne Verbindung zu den genannten Marken.

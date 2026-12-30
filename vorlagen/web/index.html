@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zuhause">
+<meta name="theme-color" content="#14161a">
+<title>Zuhause</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314161a'/%3E%3Cpath d='M14 30 32 15l18 15v19H14z' fill='none' stroke='%23f2b45a' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M22 34h20M22 40h20' stroke='%23f2b45a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#14161a; --card:#1d2026; --card2:#252932; --line:#2e333d;
+    --text:#eef0f3; --muted:#9aa2ae; --accent:#f2b45a; --accent2:#ffd08a;
+    --on:#f2b45a; --ok:#6fcf97; --err:#ff7a7a;
+    --r:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--text);
+    font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+  body{padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 28px)}
+  .wrap{max-width:760px;margin:0 auto}
+  header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+  h1{font-size:30px;margin:0;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:14px;margin-top:2px}
+  .status{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+  .dot.ok{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+  .dot.err{background:var(--err)}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);
+     margin:26px 2px 10px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+  .grid{display:grid;gap:12px;grid-template-columns:1fr}
+  @media (min-width:560px){.grid.switches{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 14px 16px}
+  .shutter{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+  .name{font-weight:600;font-size:17px}
+  .room{color:var(--muted);font-size:13px}
+  .pos{margin-top:10px;display:flex;align-items:center;gap:10px}
+  .window{position:relative;width:100%;height:8px;border-radius:5px;background:#2a3a4d;overflow:hidden}
+  .window i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#8a93a1,#b9c0ca);
+     border-radius:5px;transition:width .6s ease}
+  .pct{color:var(--muted);font-size:13px;min-width:62px;text-align:right;font-variant-numeric:tabular-nums}
+  .btns{display:flex;gap:7px}
+  h2>span:first-child{white-space:nowrap}
+  button{font:inherit;color:var(--text);background:var(--card2);border:1px solid var(--line);
+     border-radius:14px;cursor:pointer;transition:transform .08s ease,background .2s,border-color .2s}
+  button:active{transform:scale(.94)}
+  .round{width:48px;height:48px;display:grid;place-items:center;padding:0}
+  .round svg{width:22px;height:22px}
+  .round.stop svg{width:16px;height:16px}
+  .round.flash{background:var(--accent);border-color:var(--accent);color:#1a1307}
+  .switch{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;user-select:none}
+  .switch .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--card2);
+     color:var(--muted);flex:none;transition:all .25s}
+  .switch .ico svg{width:22px;height:22px}
+  .switch.on .ico{background:rgba(242,180,90,.16);color:var(--on);box-shadow:0 0 18px rgba(242,180,90,.25)}
+  .switch .left{display:flex;align-items:center;gap:12px;min-width:0}
+  .switch .state{color:var(--muted);font-size:13px}
+  .switch.on .state{color:var(--accent2)}
+  .toggle{width:50px;height:30px;border-radius:15px;background:#3a3f4a;position:relative;flex:none;transition:background .25s}
+  .toggle::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;
+     background:#fff;transition:transform .25s}
+  .switch.on .toggle{background:var(--on)}
+  .switch.on .toggle::after{transform:translateX(20px)}
+  .switch.busy{opacity:.6}
+  .all{display:flex;gap:8px}
+  .pill{font-size:13px;padding:7px 12px;white-space:nowrap;border-radius:999px;text-transform:none;letter-spacing:0;color:var(--text)}
+  .pill.armed{background:var(--accent);border-color:var(--accent);color:#1a1307}
+  .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translate(-50%,30px);
+     background:#2b2f38;border:1px solid var(--line);padding:10px 16px;border-radius:12px;font-size:14px;
+     opacity:0;transition:all .25s;pointer-events:none;max-width:90vw}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast.err{border-color:var(--err);color:#ffd0d0}
+  .hint{color:var(--muted);font-size:12px;margin-top:22px;text-align:center}
+  .loading{color:var(--muted);padding:30px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Zuhause</h1>
+      <div class="sub" id="greet">Rolläden und Licht</div>
+    </div>
+    <div class="status"><span class="dot" id="dot"></span><span id="stat">verbinde …</span></div>
+  </header>
+
+  <h2><span>Rolläden</span>
+    <span class="all">
+      <button class="pill" data-all="up">Alle hoch</button>
+      <button class="pill" data-all="down">Alle runter</button>
+    </span>
+  </h2>
+  <div class="grid" id="shutters"><div class="loading">Lade Geräte …</div></div>
+
+  <h2><span>Licht &amp; Steckdosen</span></h2>
+  <div class="grid switches" id="switches"></div>
+
+  <div class="hint">„Alle“ braucht zwei Tipps und betrifft nur die Rolläden, nicht die Markise. Die Position kommt von der Box ein paar Sekunden verzögert.<span id="rest"></span></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const ICON = {
+  up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>',
+  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>',
+  bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
+  plug:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5"/><path d="M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></svg>'
+};
+const ROOM = {LivingRoom:'Wohnzimmer', Kitchen:'Küche', BedRoom:'Schlafzimmer', Bedroom:'Schlafzimmer', Office:'Büro', Garden:'Garten', Outside:'Außen'};
+// Geraete, deren Name eines dieser Woerter enthaelt, sind von "Alle hoch/runter" ausgenommen (klein schreiben).
+const NICHT_IN_ALLE = ['markise'];
+
+const $ = s => document.querySelector(s);
+let devices = [], busy = new Set(), timer;
+
+const h = new Date().getHours();
+$('#greet').textContent = h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend';
+
+function toast(msg, err){
+  const t=$('#toast'); t.textContent=msg; t.className='toast show'+(err?' err':'');
+  clearTimeout(t._h); t._h=setTimeout(()=>t.className='toast',2200);
+}
+function setStatus(ok, txt){ $('#dot').className='dot '+(ok?'ok':'err'); $('#stat').textContent=txt; }
+function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+async function api(path){
+  const r = await fetch(path,{cache:'no-store'});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  const t = await r.text();
+  try{ return JSON.parse(t); }catch(_){ return t; }
+}
+
+async function load(){
+  try{
+    devices = await api('/list');
+    render();
+    const t=new Date();
+    setStatus(true,'verbunden · '+t.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'}));
+  }catch(e){ setStatus(false,'keine Verbindung'); }
+}
+
+const art = d => String(d.kind ?? '').toLowerCase();
+const inAlle = d => art(d)==='rollingshutter' && !NICHT_IN_ALLE.some(w=>String(d.name ?? '').toLowerCase().includes(w));
+
+function pos(d){ return d.devices?.position?.currentValue ?? null; }
+
+function render(){
+  const sh = devices.filter(d=>art(d)==='rollingshutter');
+  const sw = devices.filter(d=>art(d)==='switchactuator');
+  const rest = devices.length - sh.length - sw.length;
+  $('#rest').textContent = rest ? ` Hier nicht angezeigte Geräte: ${rest}.` : '';
+  $('#shutters').innerHTML = sh.map(d=>{
+    const p = pos(d);
+    const pctTxt = p===null ? '' : (p<=0 ? 'offen' : p>=100 ? 'zu' : p+' % zu');
+    return `<div class="card shutter" data-id="${d.id}">
+      <div>
+        <div class="name">${esc(d.name)}</div>
+        <div class="room">${esc(ROOM[d.room]||d.room)}</div>
+        ${p===null?'':`<div class="pos"><div class="window"><i style="width:${Math.max(0,Math.min(100,p))}%"></i></div><span class="pct">${pctTxt}</span></div>`}
+      </div>
+      <div class="btns">
+        <button class="round" data-cmd="up" aria-label="hoch">${ICON.up}</button>
+        <button class="round stop" data-cmd="stop" aria-label="stopp">${ICON.stop}</button>
+        <button class="round" data-cmd="down" aria-label="runter">${ICON.down}</button>
+      </div>
+    </div>`;
+  }).join('') || '<div class="loading">Keine Rolläden gefunden</div>';
+
+  $('#switches').innerHTML = sw.map(d=>{
+    const on = d.state==='On';
+    const icon = /steckdose/i.test(d.name) ? ICON.plug : ICON.bulb;
+    return `<div class="card switch ${on?'on':''} ${busy.has(d.id)?'busy':''}" data-id="${d.id}" role="switch" aria-checked="${on}">
+      <div class="left"><div class="ico">${icon}</div>
+        <div><div class="name">${esc(d.name)}</div><div class="state">${on?'an':'aus'}</div></div></div>
+      <div class="toggle"></div>
+    </div>`;
+  }).join('');
+}
+
+async function shutter(id, cmd, btn){
+  if(btn){ btn.classList.add('flash'); setTimeout(()=>btn.classList.remove('flash'),450); }
+  try{
+    await api(`/set/${id}/rollingShutter/${cmd}`);
+    const n = devices.find(d=>d.id==id)?.name || '';
+    toast(`${n}: ${{up:'fährt hoch',down:'fährt runter',stop:'gestoppt'}[cmd]}`);
+    if(navigator.vibrate) navigator.vibrate(15);
+    setTimeout(load,4000); setTimeout(load,15000);
+  }catch(e){ toast('Hat nicht geklappt ('+e.message+')',true); }
+}
+
+async function toggle(id){
+  const d = devices.find(x=>x.id==id); if(!d || busy.has(id)) return;
+  const want = d.state==='On' ? 'off' : 'on';
+  busy.add(id); d.state = want==='on'?'On':'Off'; render();
+  try{
+    await api(`/set/${id}/${want}`);
+    toast(`${d.name} ${want==='on'?'an':'aus'}`);
+  }catch(e){
+    d.state = want==='on'?'Off':'On';
+    toast('Hat nicht geklappt ('+e.message+')',true);
+  }
+  busy.delete(id); render(); setTimeout(load,3000);
+}
+
+document.addEventListener('click', e=>{
+  const b = e.target.closest('button[data-cmd]');
+  if(b){ shutter(b.closest('.shutter').dataset.id, b.dataset.cmd, b); return; }
+  const a = e.target.closest('button[data-all]');
+  if(a){
+    if(!a.classList.contains('armed')){
+      document.querySelectorAll('[data-all]').forEach(x=>x.classList.remove('armed'));
+      a.classList.add('armed'); a._t=a.textContent; a.textContent='Sicher? Nochmal';
+      clearTimeout(a._h); a._h=setTimeout(()=>{a.classList.remove('armed');a.textContent=a._t;},3000);
+      return;
+    }
+    clearTimeout(a._h); a.classList.remove('armed'); a.textContent=a._t;
+    const cmd=a.dataset.all;
+    devices.filter(inAlle).forEach((d,i)=>setTimeout(()=>api(`/set/${d.id}/rollingShutter/${cmd}`).catch(()=>{}),i*400));
+    toast(cmd==='up'?'Alle fahren hoch':'Alle fahren runter');
+    setTimeout(load,5000); setTimeout(load,20000);
+    return;
+  }
+  const s = e.target.closest('.switch');
+  if(s) toggle(Number(s.dataset.id));
+});
+
+load();
+timer = setInterval(load, 10000);
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) load(); });
+</script>
+</body>
+</html>

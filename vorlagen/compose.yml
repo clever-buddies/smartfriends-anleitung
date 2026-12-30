@@ -1,0 +1,32 @@
+# Smart Friends Bridge, Bedienseite und Webserver in einem Paket.
+# Port 5001 der Bridge wird absichtlich nicht nach aussen gegeben: Sie hat keine eigene Anmeldung.
+services:
+  bridge:
+    image: smartfriends-bridge:local
+    restart: unless-stopped
+    command: ["dotnet", "SmartFriends.Host.dll", "--urls=http://0.0.0.0:5001"]
+    volumes:
+      - ./appsettings.json:/app/appsettings.json:ro
+  web:
+    image: nginx:alpine
+    restart: unless-stopped
+    volumes:
+      - ./web:/usr/share/nginx/html:ro
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      ADRESSE: ${ADRESSE}
+      SEITE_BENUTZER: ${SEITE_BENUTZER}
+      SEITE_HASH: ${SEITE_HASH}
+      ALEXA_HASH: ${ALEXA_HASH:-}
+      ALEXA_ROLLLAEDEN: ${ALEXA_ROLLLAEDEN:-0}
+      ALEXA_SCHALTER: ${ALEXA_SCHALTER:-0}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy-extra:/etc/caddy/extra:ro
+      - caddy_data:/data
+    depends_on: [bridge, web]
+volumes:
+  caddy_data:

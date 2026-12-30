@@ -1,0 +1,24 @@
+{$ADRESSE} {
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	# Alexa-Zugang, nur wenn die Datei aus Schritt 6 vorhanden ist.
+	import /etc/caddy/extra/*.caddy
+
+	# Alles andere: Bedienseite und Bridge, nur mit Passwort.
+	handle {
+		basic_auth {
+			{$SEITE_BENUTZER} {$SEITE_HASH}
+		}
+		@api path /list /get/* /set/*
+		handle @api {
+			reverse_proxy bridge:5001
+		}
+		handle {
+			reverse_proxy web:80
+		}
+	}
+}

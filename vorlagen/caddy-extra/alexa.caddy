@@ -1,0 +1,18 @@
+# Eigener Zugang fuer Alexa: nur Liste und freigegebene Geraete.
+@alexa path /alexa /alexa/*
+handle @alexa {
+	basic_auth {
+		alexa {$ALEXA_HASH}
+	}
+	@erlaubt {
+		method GET
+		path_regexp ^/alexa/(list|set/({$ALEXA_ROLLLAEDEN})/(rollingShutter/(up|down)|position/[0-9]{1,2})|set/({$ALEXA_SCHALTER})/(on|off))$
+	}
+	handle @erlaubt {
+		uri strip_prefix /alexa
+		reverse_proxy bridge:5001
+	}
+	handle {
+		respond "Nicht gefunden" 404
+	}
+}

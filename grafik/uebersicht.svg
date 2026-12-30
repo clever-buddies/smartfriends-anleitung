@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Handy und Echo erreichen über Server und Tunnel die Smart Friends Box, diese schaltet per Funk">
+<style>text{font-family:Bahnschrift,"DIN Alternate",Arial,sans-serif;fill:#111;stroke:none}</style>
+<rect width="1600" height="900" fill="#fff"/>
+<g fill="none" stroke="#111" stroke-width="3.5" stroke-linejoin="miter">
+<text x="70" y="84" font-size="46" font-weight="700">Smart Friends Box ohne Hersteller-Cloud</text>
+<text x="70" y="122" font-size="27" >So kommt der Befehl vom Handy zum Rollladen</text>
+<line x1="40" y1="640" x2="1560" y2="640" stroke-width="5"/>
+<line x1="62" y1="643" x2="50" y2="657" stroke-width="1.5"/>
+<line x1="84" y1="643" x2="72" y2="657" stroke-width="1.5"/>
+<line x1="106" y1="643" x2="94" y2="657" stroke-width="1.5"/>
+<line x1="128" y1="643" x2="116" y2="657" stroke-width="1.5"/>
+<line x1="150" y1="643" x2="138" y2="657" stroke-width="1.5"/>
+<line x1="172" y1="643" x2="160" y2="657" stroke-width="1.5"/>
+<line x1="194" y1="643" x2="182" y2="657" stroke-width="1.5"/>
+<line x1="216" y1="643" x2="204" y2="657" stroke-width="1.5"/>
+<line x1="238" y1="643" x2="226" y2="657" stroke-width="1.5"/>
+<line x1="260" y1="643" x2="248" y2="657" stroke-width="1.5"/>
+<line x1="282" y1="643" x2="270" y2="657" stroke-width="1.5"/>
+<line x1="304" y1="643" x2="292" y2="657" stroke-width="1.5"/>
+<line x1="326" y1="643" x2="314" y2="657" stroke-width="1.5"/>
+<line x1="348" y1="643" x2="336" y2="657" stroke-width="1.5"/>
+<line x1="370" y1="643" x2="358" y2="657" stroke-width="1.5"/>
+<line x1="392" y1="643" x2="380" y2="657" stroke-width="1.5"/>
+<line x1="414" y1="643" x2="402" y2="657" stroke-width="1.5"/>
+<line x1="436" y1="643" x2="424" y2="657" stroke-width="1.5"/>
+<line x1="458" y1="643" x2="446" y2="657" stroke-width="1.5"/>
+<line x1="480" y1="643" x2="468" y2="657" stroke-width="1.5"/>
+<line x1="502" y1="643" x2="490" y2="657" stroke-width="1.5"/>
+<line x1="524" y1="643" x2="512" y2="657" stroke-width="1.5"/>
+<line x1="546" y1="643" x2="534" y2="657" stroke-width="1.5"/>
+<line x1="568" y1="643" x2="556" y2="657" stroke-width="1.5"/>
+<line x1="590" y1="643" x2="578" y2="657" stroke-width="1.5"/>
+<line x1="612" y1="643" x2="600" y2="657" stroke-width="1.5"/>
+<line x1="634" y1="643" x2="622" y2="657" stroke-width="1.5"/>
+<line x1="656" y1="643" x2="644" y2="657" stroke-width="1.5"/>
+<line x1="678" y1="643" x2="666" y2="657" stroke-width="1.5"/>
+<line x1="700" y1="643" x2="688" y2="657" stroke-width="1.5"/>
+<line x1="722" y1="643" x2="710" y2="657" stroke-width="1.5"/>
+<line x1="744" y1="643" x2="732" y2="657" stroke-width="1.5"/>
+<line x1="766" y1="643" x2="754" y2="657" stroke-width="1.5"/>
+<line x1="788" y1="643" x2="776" y2="657" stroke-width="1.5"/>
+<line x1="810" y1="643" x2="798" y2="657" stroke-width="1.5"/>
+<line x1="832" y1="643" x2="820" y2="657" stroke-width="1.5"/>
+<line x1="854" y1="643" x2="842" y2="657" stroke-width="1.5"/>
+<line x1="876" y1="643" x2="864" y2="657" stroke-width="1.5"/>
+<line x1="898" y1="643" x2="886" y2="657" stroke-width="1.5"/>
+<line x1="920" y1="643" x2="908" y2="657" stroke-width="1.5"/>
+<line x1="942" y1="643" x2="930" y2="657" stroke-width="1.5"/>
+<line x1="964" y1="643" x2="952" y2="657" stroke-width="1.5"/>
+<line x1="986" y1="643" x2="974" y2="657" stroke-width="1.5"/>
+<line x1="1008" y1="643" x2="996" y2="657" stroke-width="1.5"/>
+<line x1="1030" y1="643" x2="1018" y2="657" stroke-width="1.5"/>
+<line x1="1052" y1="643" x2="1040" y2="657" stroke-width="1.5"/>
+<line x1="1074" y1="643" x2="1062" y2="657" stroke-width="1.5"/>
+<line x1="1096" y1="643" x2="1084" y2="657" stroke-width="1.5"/>
+<line x1="1118" y1="643" x2="1106" y2="657" stroke-width="1.5"/>
+<line x1="1140" y1="643" x2="1128" y2="657" stroke-width="1.5"/>
+<line x1="1162" y1="643" x2="1150" y2="657" stroke-width="1.5"/>
+<line x1="1184" y1="643" x2="1172" y2="657" stroke-width="1.5"/>
+<line x1="1206" y1="643" x2="1194" y2="657" stroke-width="1.5"/>
+<line x1="1228" y1="643" x2="1216" y2="657" stroke-width="1.5"/>
+<line x1="1250" y1="643" x2="1238" y2="657" stroke-width="1.5"/>
+<line x1="1272" y1="643" x2="1260" y2="657" stroke-width="1.5"/>
+<line x1="1294" y1="643" x2="1282" y2="657" stroke-width="1.5"/>
+<line x1="1316" y1="643" x2="1304" y2="657" stroke-width="1.5"/>
+<line x1="1338" y1="643" x2="1326" y2="657" stroke-width="1.5"/>
+<line x1="1360" y1="643" x2="1348" y2="657" stroke-width="1.5"/>
+<line x1="1382" y1="643" x2="1370" y2="657" stroke-width="1.5"/>
+<line x1="1404" y1="643" x2="1392" y2="657" stroke-width="1.5"/>
+<line x1="1426" y1="643" x2="1414" y2="657" stroke-width="1.5"/>
+<line x1="1448" y1="643" x2="1436" y2="657" stroke-width="1.5"/>
+<line x1="1470" y1="643" x2="1458" y2="657" stroke-width="1.5"/>
+<line x1="1492" y1="643" x2="1480" y2="657" stroke-width="1.5"/>
+<line x1="1514" y1="643" x2="1502" y2="657" stroke-width="1.5"/>
+<line x1="1536" y1="643" x2="1524" y2="657" stroke-width="1.5"/>
+<line x1="1558" y1="643" x2="1546" y2="657" stroke-width="1.5"/>
+<path d="M557 642 V745 H1010 V642" stroke-width="54"/><path d="M557 642 V745 H1010 V642" stroke="#fff" stroke-width="47"/>
+<path d="M110 640 V330 M620 330 V640" stroke-width="9"/>
+<path d="M70 345 L365 185 L660 345" stroke-width="9"/>
+<line x1="110" y1="330" x2="620" y2="330" />
+<rect x="160" y="385" width="140" height="170" />
+<line x1="230" y1="480" x2="230" y2="555" />
+<rect x="152" y="370" width="156" height="18" fill="#111"/>
+<rect x="163" y="388" width="134" height="11" fill="#fff" stroke-width="2"/>
+<rect x="163" y="399" width="134" height="11" fill="#fff" stroke-width="2"/>
+<rect x="163" y="410" width="134" height="11" fill="#fff" stroke-width="2"/>
+<rect x="163" y="421" width="134" height="11" fill="#fff" stroke-width="2"/>
+<rect x="163" y="432" width="134" height="11" fill="#fff" stroke-width="2"/>
+<rect x="163" y="443" width="134" height="11" fill="#fff" stroke-width="2"/>
+<rect x="163" y="454" width="134" height="11" fill="#fff" stroke-width="2"/>
+<rect x="163" y="465" width="134" height="11" fill="#fff" stroke-width="2"/>
+<rect x="163" y="476" width="134" height="11" fill="#fff" stroke-width="2"/>
+<line x1="150" y1="558" x2="310" y2="558" stroke-width="6"/>
+<line x1="385" y1="330" x2="385" y2="385" />
+<path d="M355 420 L370 385 H400 L415 420 Z"/><path d="M375 421 a10 10 0 0 0 20 0"/>
+<line x1="425" y1="570" x2="600" y2="570" stroke-width="6"/>
+<line x1="440" y1="572" x2="440" y2="638" />
+<line x1="588" y1="572" x2="588" y2="638" />
+<rect x="446" y="532" width="66" height="36" fill="#fff"/>
+<circle cx="458" cy="550" r="3" fill="#111"/>
+<rect x="530" y="546" width="56" height="22" fill="#fff"/>
+<line x1="538" y1="546" x2="534" y2="518" />
+<line x1="578" y1="546" x2="582" y2="518" />
+<path d="M624 392 L760 446 V466 l-11 8 l-11 -8 l-11 8 l-11 -8 l-11 8 l-11 -8 l-11 8 l-11 -8 l-11 8 l-11 -8 L624 466 Z" fill="#fff" stroke="none"/>
+<path d="M624 392 L760 446 L760 462 L624 408 Z" fill="#fff"/>
+<line x1="647" y1="401.1" x2="647" y2="417.1" />
+<line x1="670" y1="410.2" x2="670" y2="426.2" />
+<line x1="693" y1="419.3" x2="693" y2="435.3" />
+<line x1="716" y1="428.4" x2="716" y2="444.4" />
+<line x1="739" y1="437.5" x2="739" y2="453.5" />
+<path d="M624 480 L752 452" stroke-width="2.5"/>
+<rect x="905" y="430" width="210" height="208" fill="#fff" stroke-width="5"/>
+<line x1="905" y1="500" x2="1115" y2="500" />
+<line x1="905" y1="570" x2="1115" y2="570" />
+<circle cx="1095" cy="465" r="4" fill="#111"/>
+<circle cx="1095" cy="535" r="4" fill="#111"/>
+<line x1="925" y1="588" x2="925" y2="622" stroke-width="2"/>
+<line x1="937" y1="588" x2="937" y2="622" stroke-width="2"/>
+<line x1="949" y1="588" x2="949" y2="622" stroke-width="2"/>
+<line x1="961" y1="588" x2="961" y2="622" stroke-width="2"/>
+<line x1="973" y1="588" x2="973" y2="622" stroke-width="2"/>
+<line x1="985" y1="588" x2="985" y2="622" stroke-width="2"/>
+<line x1="997" y1="588" x2="997" y2="622" stroke-width="2"/>
+<line x1="1009" y1="588" x2="1009" y2="622" stroke-width="2"/>
+<line x1="1021" y1="588" x2="1021" y2="622" stroke-width="2"/>
+<line x1="1033" y1="588" x2="1033" y2="622" stroke-width="2"/>
+<line x1="1045" y1="588" x2="1045" y2="622" stroke-width="2"/>
+<line x1="1057" y1="588" x2="1057" y2="622" stroke-width="2"/>
+<line x1="1069" y1="588" x2="1069" y2="622" stroke-width="2"/>
+<line x1="1081" y1="588" x2="1081" y2="622" stroke-width="2"/>
+<line x1="1093" y1="588" x2="1093" y2="622" stroke-width="2"/>
+<rect x="1370" y="372" width="92" height="172" rx="9" fill="#fff" stroke-width="5"/>
+<line x1="1386" y1="409" x2="1412" y2="409" stroke-width="3"/>
+<path d="M1424 412 l6 -8 l6 8 M1441 405 l6 8 l6 -8" stroke-width="2.5"/>
+<line x1="1386" y1="443" x2="1412" y2="443" stroke-width="3"/>
+<path d="M1424 446 l6 -8 l6 8 M1441 439 l6 8 l6 -8" stroke-width="2.5"/>
+<line x1="1386" y1="477" x2="1412" y2="477" stroke-width="3"/>
+<path d="M1424 480 l6 -8 l6 8 M1441 473 l6 8 l6 -8" stroke-width="2.5"/>
+<line x1="1404" y1="526" x2="1428" y2="526" />
+<path d="M1372 638 V600 a44 13 0 0 1 88 0 V638" fill="#fff" stroke-width="5"/>
+<ellipse cx="1416" cy="600" rx="44" ry="13" fill="#fff"/>
+<g stroke="#8a8a8a" stroke-dasharray="9 8"><path d="M925 300 h170 a34 34 0 0 0 6 -67 a50 50 0 0 0 -92 -26 a40 40 0 0 0 -66 24 a35 35 0 0 0 -18 69 Z"/><path d="M560 285 C660 205 760 225 850 250"/></g>
+<path d="M925 190 L1095 315 M1095 190 L925 315" stroke-width="5"/>
+<text x="1155" y="245" font-size="24" >Hersteller-Cloud</text>
+<text x="1155" y="275" font-size="24" >abgeschaltet</text>
+<g stroke="#d43a1a" stroke-width="6">
+<path d="M1368 465 H1117"/><path d="M1370 612 H1240 V535 H1117"/>
+<path d="M1010 640 V745 H557 V570"/><path d="M530 557 H514"/>
+<path d="M1134 455 L1117 465 L1134 475 M1134 525 L1117 535 L1134 545 M790 733 L770 745 L790 757" stroke-width="5"/>
+<g stroke-dasharray="3 9" stroke-linecap="round" stroke-width="4.5"><path d="M452 530 L312 470"/><path d="M468 530 L408 432"/><path d="M500 530 L618 470"/></g></g>
+<circle cx="478" cy="604" r="19" fill="#111"/>
+<text x="478" y="613" font-size="25" text-anchor="middle" style="fill:#fff" font-weight="700">1</text>
+<text x="505" y="612" font-size="24" >Box</text>
+<circle cx="690" cy="800" r="19" fill="#111"/>
+<text x="690" y="809" font-size="25" text-anchor="middle" style="fill:#fff" font-weight="700">2</text>
+<text x="720" y="809" font-size="24" >Tunnel ins Heimnetz</text>
+<text x="925" y="474" font-size="25" >Bedienseite</text>
+<text x="925" y="544" font-size="25" >Bridge</text>
+<circle cx="880" cy="535" r="19" fill="#111"/>
+<text x="880" y="544" font-size="25" text-anchor="middle" style="fill:#fff" font-weight="700">3</text>
+<circle cx="880" cy="465" r="19" fill="#111"/>
+<text x="880" y="474" font-size="25" text-anchor="middle" style="fill:#fff" font-weight="700">4</text>
+<circle cx="230" cy="604" r="19" fill="#111"/>
+<text x="230" y="613" font-size="25" text-anchor="middle" style="fill:#fff" font-weight="700">5</text>
+<text x="257" y="612" font-size="24" >testen</text>
+<circle cx="1489" cy="612" r="19" fill="#111"/>
+<text x="1489" y="621" font-size="25" text-anchor="middle" style="fill:#fff" font-weight="700">6</text>
+<text x="905" y="415" font-size="24" >Server im Internet</text>
+<text x="1180" y="447" font-size="22" >mit Passwort</text>
+<text x="1252" y="598" font-size="19" >über Amazon</text>
+<text x="1370" y="357" font-size="24" >Handy</text>
+<text x="1515" y="620" font-size="24" >Alexa</text>
+<text x="160" y="358" font-size="22" >Rollladen</text>
+<text x="425" y="415" font-size="22" >Licht</text>
+<text x="645" y="372" font-size="22" >Markise</text>
+<text x="330" y="526" font-size="20" style="fill:#d43a1a">Funk</text>
+<text x="70" y="868" font-size="21" >Die Ziffern entsprechen den Schritten der Anleitung. Gezeichnet ist Weg A, der Server im Internet.</text>
+</g></svg>
