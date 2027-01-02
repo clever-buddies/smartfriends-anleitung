@@ -1,0 +1,37 @@
+# Ersetzt das Caddyfile aus Schritt 4, sobald der Code-Login (Schritt 8) eingeschaltet wird.
+{$ADRESSE} {
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	# Alexa-Zugang, nur wenn die Datei aus Schritt 6 vorhanden ist.
+	import /etc/caddy/extra/*.caddy
+
+	# Anmeldung: zuerst das Passwort hier, danach der Code beim Dienst code-login.
+	@anmelden path /anmelden /anmelden/*
+	handle @anmelden {
+		basic_auth {
+			{$SEITE_BENUTZER} {$SEITE_HASH}
+		}
+		reverse_proxy code-login:8080 {
+			header_up -Authorization
+		}
+	}
+
+	# Alles andere: Bedienseite und Bridge, nur fuer angemeldete Geraete.
+	handle {
+		forward_auth code-login:8080 {
+			uri /pruefen
+			header_up -Authorization
+		}
+		@api path /list /get/* /set/*
+		handle @api {
+			reverse_proxy bridge:5001
+		}
+		handle {
+			reverse_proxy web:80
+		}
+	}
+}

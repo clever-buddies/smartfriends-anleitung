@@ -5,10 +5,11 @@ import re
 import sys
 
 WURZEL = pathlib.Path(__file__).resolve().parent.parent
-SCHRITTE = ["1-box-vorbereiten", "2-verbindung", "3-bridge", "4-bedienseite", "5-testen", "6-alexa", "7-wetterwaechter", "fehlerhilfe"]
+SCHRITTE = ["1-box-vorbereiten", "2-verbindung", "3-bridge", "4-bedienseite", "5-testen", "6-alexa", "7-wetterwaechter", "8-code-login", "fehlerhilfe"]
 VORLAGEN = [("compose.yml", "yaml"), ("beispiel.env", "text"), ("Caddyfile", "text"), ("caddy-extra/alexa.caddy", "text"),
             ("appsettings.json", "json"), ("wg0.conf", "text"), ("web/index.html", "html"),
-            ("alexa/lambda_function.py", "python")]
+            ("alexa/lambda_function.py", "python"),
+            ("code-login/Caddyfile", "text"), ("code-login/compose.override.yml", "yaml"), ("code-login/versand-eintragen.sh", "bash")]
 
 
 def lies(pfad):
@@ -29,6 +30,8 @@ def bauen():
     teile += [ohne_links(lies(f"schritte/{s}.md")) for s in SCHRITTE]
     teile.append("# Vorlagen")
     teile += [f"## vorlagen/{name}\n\n```{art}\n{lies('vorlagen/' + name)}\n```" for name, art in VORLAGEN]
+    teile.append("Das Programm `vorlagen/code-login/app.py` (Schritt 8) steht wegen seiner Länge nicht hier. Es wird in Schritt 8.2 aus dem "
+                 "geklonten Ordner kopiert und liegt unter https://github.com/clever-buddies/smartfriends-anleitung/blob/HEAD/vorlagen/code-login/app.py")
     teile.append("ENDE DER ANLEITUNG")
     return "\n\n".join(teile) + "\n"
 

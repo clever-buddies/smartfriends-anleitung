@@ -54,4 +54,5 @@ curl -s -o /dev/null -w "%{http_code}\n" http://<IP-DES-DAUERGERÄTS>/list
 
 ## 4.5 Anpassen
 - **„Alle hoch“ und „Alle runter“** brauchen zwei Tipps. Geräte, deren Name ein Wort aus `NICHT_IN_ALLE` enthält, sind ausgenommen, voreingestellt ist `markise`. Heißt deine Markise anders, ergänze das Wort oben im Skript von `web/index.html`.
+- **Mehr Schutz:** Bei Weg A kannst du die Seite später zusätzlich mit einem Code per Mail absichern, siehe [Schritt 8](8-code-login.md).
 - Auf dem iPhone kannst du die Seite über „Teilen“, „Zum Home-Bildschirm“ wie eine App ablegen.

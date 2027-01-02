@@ -11,6 +11,7 @@ Der Anbieter der Smart-Friends-Cloud ist insolvent, der Fernzugriff der App ist 
 - beides parallel: Die Smart-Friends-App funktioniert zu Hause weiter wie bisher, die Bedienseite auch von unterwegs. Dafür bekommt die Bridge einen eigenen Benutzer (Schritt 1.3),
 - auf Wunsch Sprachsteuerung: „Alexa, schließe Rollladen Küche“,
 - auf Wunsch einen Wetterwächter für die Markise, der dich per Telegram vor Wind, Gewitter und Regen warnt,
+- auf Wunsch doppelten Schutz: Zum Passwort kommt ein sechsstelliger Code per Mail,
 - keinen Herstellerdienst mehr dazwischen.
 
 ## Bitte zuerst lesen
@@ -58,7 +59,7 @@ Hat dir jemand nur den Link zu diesem Projekt gegeben, möchte er seine Smart Fr
    - Mehrere Abschnitte auf einmal zeigst du nur, wenn der Nutzer das ausdrücklich möchte.
 4. Kannst du selbst Befehle ausführen, zeig sie vorher, erkläre kurz, was sie tun, und warte auf die Zustimmung. Kannst du es nicht, gib sie zum Kopieren und warte auf das Ergebnis.
 5. Nimm Befehle und Dateien aus der Anleitung und passe nur die Platzhalter in spitzen Klammern an, zum Beispiel `<BOX-IP>`. Musst du abweichen, sag es dazu.
-6. Frag nie nach Passwörtern, Schlüsseln oder Zugangscodes. Der Nutzer trägt sie selbst ein. Lies danach `.env`, `appsettings.json`, `wg0.conf` und `wg_config.conf` nicht aus. Erinnere ihn daran, Ausgaben vor dem Einfügen zu schwärzen.
+6. Frag nie nach Passwörtern, Schlüsseln oder Zugangscodes. Der Nutzer trägt sie selbst ein. Lies danach `.env`, `appsettings.json`, `wg0.conf`, `wg_config.conf` und den Ordner `code-login/geheim` nicht aus. Die Notfallcodes aus Schritt 8.4 erzeugt der Nutzer selbst in seinem eigenen Terminal. Erinnere ihn daran, Ausgaben vor dem Einfügen zu schwärzen.
 7. Bevor sich ein Rollladen oder eine Markise bewegt, frag, ob der Nutzer das Gerät sieht und der Weg frei ist.
 8. Erkläre alles in einfacher Sprache.
 9. Der Autor leistet keinen Support und beantwortet keine Fragen. Verweise niemanden an ihn: Ansprechpartner für alle Fragen bist du.
@@ -70,6 +71,9 @@ Hat dir jemand nur den Link zu diesem Projekt gegeben, möchte er seine Smart Fr
     - Sag dazu, dass du dafür Lese- und Schreibrechte in n8n brauchst und dass ein Telegram-Bot eingerichtet wird. Beginne erst nach einem Ja.
     - Leg nur den neuen Ablauf an. Vorhandene Abläufe änderst oder löschst du nicht.
     - Automatisches Einfahren richtest du nur auf ausdrücklichen Wunsch ein und nie vor dem Richtungstest in Schritt 5.3.
+11. Biete den Code-Login (Schritt 8) an, sobald Schritt 5 bestanden ist, aber nur bei Weg A. Frag: „Deine Steuerung läuft. Möchtest du die Bedienseite zusätzlich mit einem Code per Mail absichern?“
+    - Empfiehl ihn, denn die Seite ist aus dem ganzen Internet erreichbar. Sag aber dazu, dass er freiwillig ist und einen Mailzugang zum Versenden braucht.
+    - Schalte erst um, wenn die Testmail angekommen ist und der Nutzer seine Notfallcodes hat.
 
 ## Für wen das passt
 
@@ -98,7 +102,7 @@ Die Bedienseite und das Alexa-Programm kennen Rollläden, Markisen und Ein/Aus-S
 
 | Weg | Passt, wenn | Schritte | Stand |
 |---|---|---|---|
-| **A: Server im Internet** | VPS und Domain vorhanden, zu Hause läuft kein Dauergerät, Alexa gewünscht | 1, 2A, 3, 4, 5, dann wahlweise 6 und 7 | Ablauf im Alltag erprobt, Vorlagen mit Beispielgeräten geprüft |
+| **A: Server im Internet** | VPS und Domain vorhanden, zu Hause läuft kein Dauergerät, Alexa gewünscht | 1, 2A, 3, 4, 5, dann wahlweise 6, 7 und 8 | Ablauf im Alltag erprobt, Vorlagen mit Beispielgeräten geprüft |
 | **B: Dauergerät zu Hause** | Raspberry Pi, NAS oder Mini-PC läuft immer | 1, 2B, 3, 4, 5, dann wahlweise 7 | nicht getestet |
 | **C: Home Assistant** | Home Assistant läuft schon | 1, 2C | nicht getestet |
 
@@ -117,6 +121,7 @@ In jedem Schritt findest du nach den Befehlen zwei Hinweise:
 5. Testen: zuerst ein Schalter, dann ein Rollladen
 6. Alexa (wahlweise)
 7. Wetterwächter (Erweiterung, wahlweise): warnt per Telegram vor Wind, Gewitter und Regen, umgesetzt mit n8n
+8. Anmeldung mit Code per Mail (Erweiterung, wahlweise, nur Weg A): schützt die Bedienseite doppelt
 
 Dazu die Fehlerhilfe und alle Vorlagen.
 
@@ -144,6 +149,7 @@ Die Erweiterungen zählen eigens und beginnen wieder bei 0 %, zum Beispiel mit �
 |---|---|
 | 6 Alexa | 6.1: 20 %, 6.2: 28 %, 6.3: 60 %, 6.4: 78 %, 6.5: 95 %, 6.6: 100 % |
 | 7 Wetterwächter | 7.1: 15 %, 7.2: 30 %, 7.3: 50 %, 7.4: 55 %, 7.5: 100 %. Das automatische Einfahren (7.6) zählt nicht mit. |
+| 8 Code-Login | 8.1: 15 %, 8.2: 35 %, 8.3: 60 %, 8.4: 70 %, 8.5: 95 %, 8.6: 100 % |
 
 Die Werte sind nach Aufwand geschätzt und nicht gemessen. Wie lange es wirklich dauert, hängt von Vorwissen und Technik ab. Nach den ersten Abschnitten kannst du es an deinem eigenen Tempo grob hochrechnen.
 
@@ -152,6 +158,8 @@ Die Werte sind nach Aufwand geschätzt und nicht gemessen. Wie lange es wirklich
 Stand Dezember 2026: Smart Friends Box mit Server-Version 4.4.1 und API 3.4, App 3.7.4, FRITZ!Box 7590 mit FRITZ!OS 8.55 an einem DS-Lite-Anschluss, VPS mit Ubuntu 26.04 und Docker, Bridge-Stand a80a99f. Mit anderen Versionen können Menüs und Werte abweichen.
 
 **Weg A läuft bei mir im Alltag:** mit echter Box, eigener Domain, HTTPS und Alexa. Die Vorlagen hier sind daraus verallgemeinert: Platzhalter statt fester Werte und ein eigener Webserver im selben Paket. In dieser Form habe ich sie mit einer nachgebauten Bridge und Beispielgeräten geprüft, aber noch nicht komplett mit einer echten Box durchgespielt. Auch das HTTPS-Zertifikat über den mitgelieferten Webserver ist noch nicht getestet.
+
+**Der Code-Login (Schritt 8) läuft bei mir seit Januar 2027,** mit Versand über Proton Mail. Die Vorlage dazu ist ebenfalls verallgemeinert und mit nachgestellten Mails und Geräten geprüft.
 
 ## Lizenz
 
@@ -429,6 +437,7 @@ curl -s -o /dev/null -w "%{http_code}\n" http://<IP-DES-DAUERGERÄTS>/list
 
 ## 4.5 Anpassen
 - **„Alle hoch“ und „Alle runter“** brauchen zwei Tipps. Geräte, deren Name ein Wort aus `NICHT_IN_ALLE` enthält, sind ausgenommen, voreingestellt ist `markise`. Heißt deine Markise anders, ergänze das Wort oben im Skript von `web/index.html`.
+- **Mehr Schutz:** Bei Weg A kannst du die Seite später zusätzlich mit einem Code per Mail absichern, siehe Schritt 8.
 - Auf dem iPhone kannst du die Seite über „Teilen“, „Zum Home-Bildschirm“ wie eine App ablegen.
 
 # Schritt 5: Testen
@@ -638,6 +647,119 @@ Lass dich zuerst einige Wochen nur warnen. Willst du danach automatisch einfahre
 
 **Verlass dich nicht allein darauf.** Die Markise meldet keine Position. Weder n8n noch die Bedienseite wissen, ob sie wirklich eingefahren ist. Fällt das Internet oder der Server aus, kommt auch keine Warnung. Bist du länger weg, lass sie eingefahren.
 
+# Schritt 8: Anmeldung mit Code per Mail (Erweiterung, wahlweise)
+
+**Ziel:** Neben dem Passwort brauchst du einen sechsstelligen Code, der per Mail kommt. Wer nur dein Passwort kennt, kommt damit nicht mehr an deine Rollläden.
+
+**Voraussetzung:** Weg A ist fertig und getestet, deine Seite läuft mit HTTPS. Für Weg B ist dieser Schritt nicht geeignet, weil die Anmeldung HTTPS braucht.
+
+So läuft es danach:
+1. Du öffnest die Seite und gibst wie bisher dein Passwort ein.
+2. Du tippst auf „Code schicken“ und gibst den Code aus der Mail ein.
+3. Das Gerät bleibt 30 Tage angemeldet, in dieser Zeit brauchst du weder Passwort noch Code.
+
+**Warum erst das Passwort?** Käme der Code zuerst, könnte jeder Fremde Mails an dich auslösen und dich über die Begrenzung sogar aussperren. So bedeutet ein Code, den du nicht angefordert hast: Jemand kennt dein Passwort.
+
+**Stand:** Bei mir läuft das seit Anfang Januar 2027, mit Versand über Proton Mail. Die Vorlage hier ist daraus verallgemeinert und mit nachgestellten Mails und Geräten geprüft. Andere Mailanbieter habe ich nicht getestet.
+
+## 8.1 Was du brauchst
+- **Ein Postfach zum Versenden**, das SMTP erlaubt. Du brauchst den Postausgangsserver, den Port (meist 587, sonst 465), den Benutzernamen und ein Passwort.
+- **Ein Postfach zum Empfangen**, das du auf dem Handy liest. Sichere es selbst mit einer Zwei-Faktor-Anmeldung ab, denn dort kommen deine Codes an.
+
+Viele Anbieter verlangen für SMTP ein eigenes App-Passwort oder einen Token. Nimm das immer, wenn es angeboten wird, und nicht dein normales Mail-Passwort. Mit einem normalen Passwort könnte jemand, der in den Server kommt, auch deine Mails lesen. Gibt es nichts Eigenes, nimm ein Postfach, das du nur für die Codes anlegst.
+
+Bei **Proton Mail** heißt das „SMTP-Token“ und steht unter „Einstellungen“, „IMAP/SMTP“. Es kann nur senden, braucht aber einen bezahlten Tarif und eine eigene Domain.
+
+## 8.2 Dateien und Einstellungen
+```bash
+cd /opt/smartfriends
+git -C anleitung pull
+mkdir -p code-login
+cp anleitung/vorlagen/code-login/app.py anleitung/vorlagen/code-login/versand-eintragen.sh code-login/
+cp anleitung/vorlagen/code-login/compose.override.yml .
+sudo install -d -m 700 -o 10001 -g 10001 code-login/daten
+sudo install -d -m 750 -o root -g 10001 code-login/geheim
+```
+Trag dann in der `.env` diese Zeilen ein. Das Mail-Passwort gehört **nicht** dazu, es kommt in 8.3.
+```text
+CODE_SMTP_HOST=<POSTAUSGANGSSERVER>
+CODE_SMTP_PORT=587
+CODE_SMTP_BENUTZER=<BENUTZER-BEIM-MAILANBIETER>
+CODE_ABSENDER=<ABSENDER-ADRESSE>
+CODE_EMPFAENGER=<DEINE-MAILADRESSE>
+```
+
+**Ergebnis, wenn alles passt:** `ls code-login` zeigt `app.py`, `daten`, `geheim` und `versand-eintragen.sh`. An deiner Seite hat sich noch nichts geändert.
+
+## 8.3 Versand einrichten
+```bash
+cd /opt/smartfriends
+docker compose up -d code-login
+sudo bash code-login/versand-eintragen.sh
+```
+Füg das Passwort oder den Token selbst ein. Du siehst dabei nichts, das ist Absicht. **Er gehört nicht in den Chat.**
+
+**Ergebnis, wenn alles passt:** `Testmail ist raus.`, und die Mail liegt in deinem Postfach. Sieh auch im Spam-Ordner nach und markiere sie dort als „Kein Spam“. Mach erst weiter, wenn du sie wirklich siehst.
+
+**Wenn nicht:**
+- „lehnt Benutzer oder Passwort ab“: Viele Anbieter brauchen hier ein App-Passwort statt des normalen.
+- `TimeoutError`: Manche Serveranbieter sperren Mailports. Probier den anderen Port (587 oder 465) oder frag dort nach.
+- Dienst startet nicht: `docker compose logs code-login` nennt die fehlende Einstellung.
+- Nach jeder Änderung in der `.env`: `docker compose up -d code-login`.
+
+## 8.4 Notfallcodes
+Fällt der Mailversand aus, kommst du damit trotzdem hinein. **Führ diesen Befehl selbst in deinem eigenen Terminal aus, nicht über die KI,** denn die Codes erscheinen im Klartext:
+```bash
+cd /opt/smartfriends
+docker compose exec code-login python -I /app/app.py notfallcodes
+```
+
+**Ergebnis, wenn alles passt:** acht Codes, jeder gilt einmal. Sie werden nur jetzt angezeigt: ausdrucken oder abschreiben und sicher aufbewahren. Rufst du den Befehl noch einmal auf, gelten nur noch die neuen.
+
+## 8.5 Einschalten
+Lass das Terminal offen, bis du wieder auf der Seite bist, dann kannst du jederzeit zurück.
+```bash
+cd /opt/smartfriends
+cp Caddyfile Caddyfile.nur-passwort
+cp web/index.html web/index.html.alt
+cp anleitung/vorlagen/code-login/Caddyfile Caddyfile
+cp anleitung/vorlagen/web/index.html web/index.html
+docker compose run --rm --no-deps caddy caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+```
+Hattest du `Caddyfile` oder `index.html` selbst angepasst, etwa bei `NICHT_IN_ALLE`, trag das jetzt in den neuen Dateien nach. Die alten Fassungen liegen daneben.
+
+Steht dort `Valid configuration`, schalte um und prüfe den Schutz:
+```bash
+docker compose up -d --force-recreate caddy
+sleep 5
+curl -s -o /dev/null -w "%{http_code}\n" https://zuhause.<DEINE-DOMAIN>/
+curl -s -o /dev/null -w "%{http_code}\n" https://zuhause.<DEINE-DOMAIN>/list
+```
+
+**Ergebnis, wenn alles passt:** zuerst `302`, dann `401`. Öffne jetzt am Handy `https://zuhause.<DEINE-DOMAIN>/anmelden` und melde dich mit Passwort und Code an. Danach erscheinen deine Geräte.
+
+**Wenn nicht, zurück zum alten Stand:**
+```bash
+cd /opt/smartfriends
+cp Caddyfile.nur-passwort Caddyfile
+docker compose up -d --force-recreate caddy
+```
+- Kommt `502`, läuft der Dienst nicht: `docker compose logs code-login`.
+- Zeigt das Handy „keine Verbindung“, hat es noch die alte Seite gespeichert. Öffne die Adresse mit `/anmelden` am Ende.
+
+**Auf dem Server läuft schon ein eigener Webserver?** Dann übernimm die beiden Blöcke `@anmelden` und `forward_auth` aus der Vorlage in dessen Regeln. Er muss im selben Docker-Netz liegen wie `code-login`.
+
+## 8.6 Gut zu wissen
+- **Ein Code kommt, den du nicht angefordert hast?** Jemand kennt dein Passwort. Ändere es wie in Schritt 4.2 und melde alle Geräte ab.
+- **Handy verloren?** Öffne auf einem anderen Gerät die Seite mit `/anmelden`, melde dich an und tippe auf „Alle Geräte abmelden“. Ein neues Passwort allein meldet das verlorene Gerät nicht ab. Auf dem Server geht es so:
+  ```bash
+  docker compose exec code-login python -I /app/app.py alle-abmelden
+  ```
+- **Die Grenzen:** Ein Code gilt 10 Minuten und einmal. Nach 5 falschen Eingaben brauchst du einen neuen. Höchstens 5 Mails in 15 Minuten und 20 am Tag.
+- **Jeder Browser zählt als eigenes Gerät,** auch das Symbol auf dem Home-Bildschirm und der Browser innerhalb von Telegram. Dort meldest du dich jeweils einmal an.
+- **Alexa läuft unverändert weiter,** sie hat ihren eigenen Schlüssel. Ruft bei dir ein anderes Programm die Seite mit dem Passwort auf, geht das nicht mehr.
+- **Gespeichert** werden nur Fingerabdrücke von Codes und Geräten, nie die Werte selbst. Das Mail-Passwort liegt lesbar auf dem Server, deshalb in einem eigenen Ordner mit engen Rechten.
+
 # Fehlerhilfe
 
 | Was du siehst | Wahrscheinliche Ursache | Was hilft |
@@ -652,6 +774,9 @@ Lass dich zuerst einige Wochen nur warnen. Willst du danach automatisch einfahre
 | SSH zum Server hängt | VPN am eigenen Rechner aktiv | VPN ausschalten und neu versuchen |
 | Seite zeigt weniger Geräte als die App | Dimmer, Farben und Sensoren werden nicht angezeigt | Die Zahl der ausgelassenen Geräte steht unten auf der Seite |
 | Bedienseite fragt nicht nach dem Passwort | Schutz greift nicht | Sofort `docker compose down`, dann das `Caddyfile` prüfen |
+| Code-Login: Es kommt keine Mail | Spam-Ordner, falsches Mail-Passwort oder gesperrter Port | Spam ansehen, `docker compose logs code-login`, Schritt 8.3 prüfen, sonst Notfallcode benutzen |
+| Code-Login: Seite zeigt `502` | Dienst läuft nicht | `docker compose up -d code-login`, notfalls zurück wie in Schritt 8.5 |
+| Code-Login: „Nicht erlaubt“ nach „Code schicken“ | `ADRESSE` in der `.env` ist nicht die Adresse im Browser | `ADRESSE` berichtigen, dann `docker compose up -d` |
 | Alexa findet keine Geräte | `ERLAUBTER_NUTZER` fehlt, falsche Region oder falscher Schlüssel | CloudWatch-Protokoll lesen, Schritt 6.3 und 6.5 prüfen |
 | Alexa: „Gerät reagiert nicht“ | ID fehlt in der `.env`, oder die Bridge ist nicht erreichbar | IDs in `.env` und `GERAETE` vergleichen, Bedienseite testen |
 | Alexa bewegt den Rollladen nur ein Stück | Zahl im Gerätenamen | Namen ohne Zahlen vergeben |
@@ -668,14 +793,14 @@ docker compose restart bridge
 sudo wg show wg0 latest-handshakes
 ```
 
-**Bevor du Ausgaben in einen Chat oder ein Forum kopierst:** Passwörter, Schlüssel, deine Domain, IP-Adressen und die MyFRITZ!-Adresse schwärzen. Den Inhalt von `.env`, `appsettings.json` und `wg0.conf` gibst du nie weiter.
+**Bevor du Ausgaben in einen Chat oder ein Forum kopierst:** Passwörter, Schlüssel, deine Domain, IP-Adressen und die MyFRITZ!-Adresse schwärzen. Den Inhalt von `.env`, `appsettings.json`, `wg0.conf` und `code-login/geheim` gibst du nie weiter.
 
 ## Alles zurücknehmen
 ```bash
 cd /opt/smartfriends && docker compose down
 sudo systemctl disable --now wg-reresolve-dns@wg0.timer wg-quick@wg0
 ```
-Danach in der FRITZ!Box die WireGuard-Verbindung löschen und in der App den Benutzer der Bridge entfernen. Bei Alexa den Skill deaktivieren und das Programm bei AWS löschen. Beim Wetterwächter den Ablauf in n8n ausschalten und löschen, dort auch die Telegram-Zugangsdaten und den Schlüssel für die KI entfernen und den Bot bei `@BotFather` mit `/deletebot` löschen. Die Box und die App sind davon nicht betroffen.
+Danach in der FRITZ!Box die WireGuard-Verbindung löschen und in der App den Benutzer der Bridge entfernen. Bei Alexa den Skill deaktivieren und das Programm bei AWS löschen. Beim Wetterwächter den Ablauf in n8n ausschalten und löschen, dort auch die Telegram-Zugangsdaten und den Schlüssel für die KI entfernen und den Bot bei `@BotFather` mit `/deletebot` löschen. Beim Code-Login das App-Passwort oder den Token bei deinem Mailanbieter löschen. Die Box und die App sind davon nicht betroffen.
 
 # Vorlagen
 
@@ -731,6 +856,13 @@ SEITE_HASH='<HASH>'
 ALEXA_HASH='<HASH>'
 ALEXA_ROLLLAEDEN='0'
 ALEXA_SCHALTER='0'
+
+# Nur fuer Schritt 8 (Code-Login, nur Weg A). Das Mail-Passwort gehoert NICHT hierher, siehe Schritt 8.3.
+CODE_SMTP_HOST=
+CODE_SMTP_PORT=587
+CODE_SMTP_BENUTZER=
+CODE_ABSENDER=
+CODE_EMPFAENGER=
 ```
 
 ## vorlagen/Caddyfile
@@ -971,6 +1103,8 @@ function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 
 async function api(path){
   const r = await fetch(path,{cache:'no-store'});
+  // Nur mit Code-Login (Schritt 8): Anmeldung abgelaufen, neu laden fuehrt zur Anmeldeseite.
+  if(r.status===401 && !r.headers.get('WWW-Authenticate')) location.reload();
   if(!r.ok) throw new Error('HTTP '+r.status);
   const t = await r.text();
   try{ return JSON.parse(t); }catch(_){ return t; }
@@ -1300,5 +1434,96 @@ def lambda_handler(event, context):
         antwort["event"]["endpoint"] = {"endpointId": directive.get("endpoint", {}).get("endpointId", "")}
     return antwort
 ```
+
+## vorlagen/code-login/Caddyfile
+
+```text
+# Ersetzt das Caddyfile aus Schritt 4, sobald der Code-Login (Schritt 8) eingeschaltet wird.
+{$ADRESSE} {
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	# Alexa-Zugang, nur wenn die Datei aus Schritt 6 vorhanden ist.
+	import /etc/caddy/extra/*.caddy
+
+	# Anmeldung: zuerst das Passwort hier, danach der Code beim Dienst code-login.
+	@anmelden path /anmelden /anmelden/*
+	handle @anmelden {
+		basic_auth {
+			{$SEITE_BENUTZER} {$SEITE_HASH}
+		}
+		reverse_proxy code-login:8080 {
+			header_up -Authorization
+		}
+	}
+
+	# Alles andere: Bedienseite und Bridge, nur fuer angemeldete Geraete.
+	handle {
+		forward_auth code-login:8080 {
+			uri /pruefen
+			header_up -Authorization
+		}
+		@api path /list /get/* /set/*
+		handle @api {
+			reverse_proxy bridge:5001
+		}
+		handle {
+			reverse_proxy web:80
+		}
+	}
+}
+```
+
+## vorlagen/code-login/compose.override.yml
+
+```yaml
+# Nur fuer Schritt 8 (Code-Login). Liegt die Datei neben der compose.yml, laedt Docker sie von selbst mit.
+# Kein Port nach aussen: Der Dienst ist nur fuer den Webserver im selben Paket erreichbar.
+services:
+  code-login:
+    image: python:3.13-alpine
+    restart: unless-stopped
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      URSPRUNG: https://${ADRESSE}
+      SMTP_HOST: ${CODE_SMTP_HOST:-}
+      SMTP_PORT: ${CODE_SMTP_PORT:-587}
+      SMTP_BENUTZER: ${CODE_SMTP_BENUTZER:-}
+      ABSENDER: ${CODE_ABSENDER:-}
+      EMPFAENGER: ${CODE_EMPFAENGER:-}
+    command: ["python", "-I", "/app/app.py", "start"]
+    volumes:
+      - ./code-login/app.py:/app/app.py:ro
+      - ./code-login/daten:/daten
+      - ./code-login/geheim:/geheim:ro
+```
+
+## vorlagen/code-login/versand-eintragen.sh
+
+```bash
+#!/bin/bash
+# Traegt das Passwort fuer den Mailversand ein und schickt eine Testmail. Die Eingabe bleibt unsichtbar.
+set -u
+cd "$(dirname "$0")/.." || exit 1
+read -r -s -p "Passwort oder Token fuer den Mailversand einfuegen und Enter druecken: " P; echo
+P="${P%$'\r'}"
+[ -n "$P" ] || { echo "Das war leer, nichts geaendert."; exit 1; }
+umask 027
+printf '%s' "$P" > code-login/geheim/smtp-passwort.neu && unset P
+chown root:10001 code-login/geheim/smtp-passwort.neu && chmod 640 code-login/geheim/smtp-passwort.neu || exit 1
+mv code-login/geheim/smtp-passwort.neu code-login/geheim/smtp-passwort
+echo "Gespeichert. Jetzt geht eine Testmail raus."
+docker compose exec -T code-login python -I /app/app.py testmail
+```
+
+Das Programm `vorlagen/code-login/app.py` (Schritt 8) steht wegen seiner Länge nicht hier. Es wird in Schritt 8.2 aus dem geklonten Ordner kopiert und liegt unter https://github.com/clever-buddies/smartfriends-anleitung/blob/HEAD/vorlagen/code-login/app.py
 
 ENDE DER ANLEITUNG

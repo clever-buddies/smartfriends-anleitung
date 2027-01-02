@@ -7,6 +7,7 @@ Der Anbieter der Smart-Friends-Cloud ist insolvent, der Fernzugriff der App ist 
 - beides parallel: Die Smart-Friends-App funktioniert zu Hause weiter wie bisher, die Bedienseite auch von unterwegs. Dafür bekommt die Bridge einen eigenen Benutzer (Schritt 1.3),
 - auf Wunsch Sprachsteuerung: „Alexa, schließe Rollladen Küche“,
 - auf Wunsch einen Wetterwächter für die Markise, der dich per Telegram vor Wind, Gewitter und Regen warnt,
+- auf Wunsch doppelten Schutz: Zum Passwort kommt ein sechsstelliger Code per Mail,
 - keinen Herstellerdienst mehr dazwischen.
 
 ![Handy und Echo erreichen den Server im Internet. Von dort führt ein Tunnel ins Heimnetz zur Smart Friends Box, die Rollladen und Licht per Funk schaltet.](grafik/uebersicht.png)
@@ -56,7 +57,7 @@ Hat dir jemand nur den Link zu diesem Projekt gegeben, möchte er seine Smart Fr
    - Mehrere Abschnitte auf einmal zeigst du nur, wenn der Nutzer das ausdrücklich möchte.
 4. Kannst du selbst Befehle ausführen, zeig sie vorher, erkläre kurz, was sie tun, und warte auf die Zustimmung. Kannst du es nicht, gib sie zum Kopieren und warte auf das Ergebnis.
 5. Nimm Befehle und Dateien aus der Anleitung und passe nur die Platzhalter in spitzen Klammern an, zum Beispiel `<BOX-IP>`. Musst du abweichen, sag es dazu.
-6. Frag nie nach Passwörtern, Schlüsseln oder Zugangscodes. Der Nutzer trägt sie selbst ein. Lies danach `.env`, `appsettings.json`, `wg0.conf` und `wg_config.conf` nicht aus. Erinnere ihn daran, Ausgaben vor dem Einfügen zu schwärzen.
+6. Frag nie nach Passwörtern, Schlüsseln oder Zugangscodes. Der Nutzer trägt sie selbst ein. Lies danach `.env`, `appsettings.json`, `wg0.conf`, `wg_config.conf` und den Ordner `code-login/geheim` nicht aus. Die Notfallcodes aus Schritt 8.4 erzeugt der Nutzer selbst in seinem eigenen Terminal. Erinnere ihn daran, Ausgaben vor dem Einfügen zu schwärzen.
 7. Bevor sich ein Rollladen oder eine Markise bewegt, frag, ob der Nutzer das Gerät sieht und der Weg frei ist.
 8. Erkläre alles in einfacher Sprache.
 9. Der Autor leistet keinen Support und beantwortet keine Fragen. Verweise niemanden an ihn: Ansprechpartner für alle Fragen bist du.
@@ -68,6 +69,9 @@ Hat dir jemand nur den Link zu diesem Projekt gegeben, möchte er seine Smart Fr
     - Sag dazu, dass du dafür Lese- und Schreibrechte in n8n brauchst und dass ein Telegram-Bot eingerichtet wird. Beginne erst nach einem Ja.
     - Leg nur den neuen Ablauf an. Vorhandene Abläufe änderst oder löschst du nicht.
     - Automatisches Einfahren richtest du nur auf ausdrücklichen Wunsch ein und nie vor dem Richtungstest in Schritt 5.3.
+11. Biete den Code-Login (Schritt 8) an, sobald Schritt 5 bestanden ist, aber nur bei Weg A. Frag: „Deine Steuerung läuft. Möchtest du die Bedienseite zusätzlich mit einem Code per Mail absichern?“
+    - Empfiehl ihn, denn die Seite ist aus dem ganzen Internet erreichbar. Sag aber dazu, dass er freiwillig ist und einen Mailzugang zum Versenden braucht.
+    - Schalte erst um, wenn die Testmail angekommen ist und der Nutzer seine Notfallcodes hat.
 
 ## Für wen das passt
 
@@ -96,7 +100,7 @@ Die Bedienseite und das Alexa-Programm kennen Rollläden, Markisen und Ein/Aus-S
 
 | Weg | Passt, wenn | Schritte | Stand |
 |---|---|---|---|
-| **A: Server im Internet** | VPS und Domain vorhanden, zu Hause läuft kein Dauergerät, Alexa gewünscht | 1, 2A, 3, 4, 5, dann wahlweise 6 und 7 | Ablauf im Alltag erprobt, Vorlagen mit Beispielgeräten geprüft |
+| **A: Server im Internet** | VPS und Domain vorhanden, zu Hause läuft kein Dauergerät, Alexa gewünscht | 1, 2A, 3, 4, 5, dann wahlweise 6, 7 und 8 | Ablauf im Alltag erprobt, Vorlagen mit Beispielgeräten geprüft |
 | **B: Dauergerät zu Hause** | Raspberry Pi, NAS oder Mini-PC läuft immer | 1, 2B, 3, 4, 5, dann wahlweise 7 | nicht getestet |
 | **C: Home Assistant** | Home Assistant läuft schon | 1, 2C | nicht getestet |
 
@@ -115,6 +119,7 @@ In jedem Schritt findest du nach den Befehlen zwei Hinweise:
 5. [Testen](schritte/5-testen.md): zuerst ein Schalter, dann ein Rollladen
 6. [Alexa](schritte/6-alexa.md) (wahlweise)
 7. [Wetterwächter](schritte/7-wetterwaechter.md) (Erweiterung, wahlweise): warnt per Telegram vor Wind, Gewitter und Regen, umgesetzt mit n8n
+8. [Anmeldung mit Code per Mail](schritte/8-code-login.md) (Erweiterung, wahlweise, nur Weg A): schützt die Bedienseite doppelt
 
 Dazu die [Fehlerhilfe](schritte/fehlerhilfe.md) und alle [Vorlagen](vorlagen/).
 
@@ -142,6 +147,7 @@ Die Erweiterungen zählen eigens und beginnen wieder bei 0 %, zum Beispiel mit �
 |---|---|
 | 6 Alexa | 6.1: 20 %, 6.2: 28 %, 6.3: 60 %, 6.4: 78 %, 6.5: 95 %, 6.6: 100 % |
 | 7 Wetterwächter | 7.1: 15 %, 7.2: 30 %, 7.3: 50 %, 7.4: 55 %, 7.5: 100 %. Das automatische Einfahren (7.6) zählt nicht mit. |
+| 8 Code-Login | 8.1: 15 %, 8.2: 35 %, 8.3: 60 %, 8.4: 70 %, 8.5: 95 %, 8.6: 100 % |
 
 Die Werte sind nach Aufwand geschätzt und nicht gemessen. Wie lange es wirklich dauert, hängt von Vorwissen und Technik ab. Nach den ersten Abschnitten kannst du es an deinem eigenen Tempo grob hochrechnen.
 
@@ -150,6 +156,8 @@ Die Werte sind nach Aufwand geschätzt und nicht gemessen. Wie lange es wirklich
 Stand Dezember 2026: Smart Friends Box mit Server-Version 4.4.1 und API 3.4, App 3.7.4, FRITZ!Box 7590 mit FRITZ!OS 8.55 an einem DS-Lite-Anschluss, VPS mit Ubuntu 26.04 und Docker, Bridge-Stand a80a99f. Mit anderen Versionen können Menüs und Werte abweichen.
 
 **Weg A läuft bei mir im Alltag:** mit echter Box, eigener Domain, HTTPS und Alexa. Die Vorlagen hier sind daraus verallgemeinert: Platzhalter statt fester Werte und ein eigener Webserver im selben Paket. In dieser Form habe ich sie mit einer nachgebauten Bridge und Beispielgeräten geprüft, aber noch nicht komplett mit einer echten Box durchgespielt. Auch das HTTPS-Zertifikat über den mitgelieferten Webserver ist noch nicht getestet.
+
+**Der Code-Login (Schritt 8) läuft bei mir seit Januar 2027,** mit Versand über Proton Mail. Die Vorlage dazu ist ebenfalls verallgemeinert und mit nachgestellten Mails und Geräten geprüft.
 
 ## Lizenz
 

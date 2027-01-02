@@ -128,6 +128,8 @@ function esc(s){ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&
 
 async function api(path){
   const r = await fetch(path,{cache:'no-store'});
+  // Nur mit Code-Login (Schritt 8): Anmeldung abgelaufen, neu laden fuehrt zur Anmeldeseite.
+  if(r.status===401 && !r.headers.get('WWW-Authenticate')) location.reload();
   if(!r.ok) throw new Error('HTTP '+r.status);
   const t = await r.text();
   try{ return JSON.parse(t); }catch(_){ return t; }

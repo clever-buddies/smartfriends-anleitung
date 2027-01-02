@@ -1,0 +1,24 @@
+# Nur fuer Schritt 8 (Code-Login). Liegt die Datei neben der compose.yml, laedt Docker sie von selbst mit.
+# Kein Port nach aussen: Der Dienst ist nur fuer den Webserver im selben Paket erreichbar.
+services:
+  code-login:
+    image: python:3.13-alpine
+    restart: unless-stopped
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      URSPRUNG: https://${ADRESSE}
+      SMTP_HOST: ${CODE_SMTP_HOST:-}
+      SMTP_PORT: ${CODE_SMTP_PORT:-587}
+      SMTP_BENUTZER: ${CODE_SMTP_BENUTZER:-}
+      ABSENDER: ${CODE_ABSENDER:-}
+      EMPFAENGER: ${CODE_EMPFAENGER:-}
+    command: ["python", "-I", "/app/app.py", "start"]
+    volumes:
+      - ./code-login/app.py:/app/app.py:ro
+      - ./code-login/daten:/daten
+      - ./code-login/geheim:/geheim:ro
